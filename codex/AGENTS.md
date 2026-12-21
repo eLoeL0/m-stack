@@ -2,6 +2,8 @@
 
 Codex adaptation of the current Claude Code user rules, 08.09.2026. Project rules live in `AGENTS.md`. These preferences do not override system/developer instructions, runtime permissions, or explicit instructions for the current task. Preserve the user's configured model; use native available Codex tools.
 
+**m-stack** (`/Users/martinhatlas/Projects/m-stack`, private) is the home of our own skills, commands, and these rules. `~/.claude`, `~/.agents`, and `~/.codex` only link to it. After a change there, commit it in m-stack and push it to `origin main` in the same turn. The owner approved this push for m-stack only (21.12.2026), so do not ask. Never commit a password or a token. Never merge a skill change into eFirma, eFaktura, or another project.
+
 ## Project scope and file access
 
 Keep searches and subagents inside the named project and its worktrees. Never recursively scan home, Library, Documents, Desktop, Downloads, iCloud, Volumes, System, Applications, or `/`; broad scans cause disk churn and downloads. Reading a specific known external config or skill is fine when relevant or explicitly requested. Use absolute paths for reads/searches, `git -C`, `pnpm -C`, and tool working-directory arguments. This is path clarity, not a promise of automatic approval. Never bypass runtime permissions. Every subagent brief says `work only inside <project path>` and `use absolute paths for reads and searches`.

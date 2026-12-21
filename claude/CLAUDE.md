@@ -1,7 +1,7 @@
 # User Rules
 
 > Claude Code reads this file as `~/.claude/CLAUDE.md`. `~/AGENTS.md` is a symlink to it, so a Codex or Claude session that starts in `~` reads the same rules. The real file is `/Users/martinhatlas/Projects/m-stack/claude/CLAUDE.md`. Edit only that one.
-> **m-stack** (`/Users/martinhatlas/Projects/m-stack`, private) is the home of our own skills, commands, and these rules. `~/.claude` and `~/.agents` only link to it. After a change there, commit it in m-stack. Never merge a skill change into eFirma, eFaktura, or another project.
+> **m-stack** (`/Users/martinhatlas/Projects/m-stack`, private) is the home of our own skills, commands, and these rules. `~/.claude` and `~/.agents` only link to it. After a change there, commit it in m-stack and push it to `origin main` in the same turn. The owner approved this push for m-stack only (21.12.2026), so do not ask. Never commit a password or a token. Never merge a skill change into eFirma, eFaktura, or another project.
 > Codex: `~/.codex/AGENTS.md` sets your tools and subagent policy. These rules never override system or developer instructions or runtime permissions.
 
 ## 0. Priority order
@@ -26,7 +26,7 @@ grep -rn "foo" /path/to/lane/lib/queries         # ✓ never prompts
 
 **Stop list**: ask the user first for these only. Fix everything else yourself (§3).
 - 🔴 **Destructive or irreversible**: delete data, drop or truncate, rewrite history, touch production or a shared system.
-- 🔴 **Outward-facing**: send mail, post to a chat or ticket, publish, push to `main`, spend money.
+- 🔴 **Outward-facing**: send mail, post to a chat or ticket, publish, push to `main` (except m-stack), spend money.
 - 🔴 **The user's call**: a legal or commercial risk, a feature pull, a product or pricing decision.
 - 🟠 **Scope explosion** (a multi-hour rewrite): verify it, write the diagnosis and fix, and lead the reply with it under 🟣 **ACTION REQUIRED**, never under a green "done".
 
