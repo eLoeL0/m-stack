@@ -1,6 +1,7 @@
 # User Rules
 
-> Claude Code reads this file as `~/.claude/CLAUDE.md`. `~/AGENTS.md` is a symlink to it, so a Codex or Claude session that starts in `~` reads the same rules. Edit only `~/.claude/CLAUDE.md`.
+> Claude Code reads this file as `~/.claude/CLAUDE.md`. `~/AGENTS.md` is a symlink to it, so a Codex or Claude session that starts in `~` reads the same rules. The real file is `/Users/martinhatlas/Projects/m-stack/claude/CLAUDE.md`. Edit only that one.
+> **m-stack** (`/Users/martinhatlas/Projects/m-stack`, private) is the home of our own skills, commands, and these rules. `~/.claude` and `~/.agents` only link to it. After a change there, commit it in m-stack. Never merge a skill change into eFirma, eFaktura, or another project.
 > Codex: `~/.codex/AGENTS.md` sets your tools and subagent policy. These rules never override system or developer instructions or runtime permissions.
 
 ## 0. Priority order
@@ -223,7 +224,7 @@ Not being decided: whether the feature is good, or whether we retry it.
 
 **Routing**
 - Grade each worker before dispatch: `<name>: <grade> — <why> → <model> @ <effort>`.
-- Route by price, quality and speed: the cheapest cell whose misses you can afford, no automatic "+1 notch". Source: `.claude/skills/teamwork/references/deepswe-routing.md` in the ares repo (Claude: Slopalytics, Artificial Analysis inside Claude Code, CursorBench, per effort, 21.12.2026 · Codex: Slopalytics, 10.12.2026). Update that file first, then this table.
+- Route by price, quality and speed: the cheapest cell whose misses you can afford, no automatic "+1 notch". Source: `/Users/martinhatlas/Projects/m-stack/skills/teamwork/references/deepswe-routing.md` (Claude: Slopalytics, Artificial Analysis inside Claude Code, CursorBench, per effort, 21.12.2026 · Codex: Slopalytics, 10.12.2026). Update that file first, then this table.
 - Two pools, never mixed in one run. Claude is the default in Claude Code sessions. Codex only on request, with the session model as boss only. `/teamwork` = Claude only. `/teamwork-codex` = session model as boss only, an `astra xhigh` plan partner, Codex workers.
 - **Codex = CLI only**: run every Codex job through the `codex` CLI in a shell (for example `codex exec`). Never open, click, or drive the Codex app or the ChatGPT app (desktop, web, or mobile), not even through `agent-desktop` or a browser.
 

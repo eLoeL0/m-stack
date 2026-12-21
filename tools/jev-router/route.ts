@@ -9,10 +9,10 @@
  *
  * Pure: no I/O, no clock, no env. The CLI does the HTTP call.
  */
-import type { JevAnswers, JevChoiceAnswer, JevNoulAnswer, JevQuestions } from "@/lib/financials/jev/client";
-import { jevUsd } from "@/lib/financials/jev/client";
-import type { Cell, Pool, Tier } from "@/lib/jev-router/cells";
-import { CELLS, LADDER, TIER_START } from "@/lib/jev-router/cells";
+import type { JevAnswers, JevChoiceAnswer, JevNoulAnswer, JevQuestions } from "./client";
+import { jevUsd } from "./client";
+import type { Cell, Pool, Tier } from "./cells";
+import { CELLS, LADDER, TIER_START } from "./cells";
 
 /** A prior miss counts as reported from here up — below it the brief is only hinting. */
 const PRIOR_MISS_TRUE = 0.7;

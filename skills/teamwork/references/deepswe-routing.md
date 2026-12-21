@@ -243,5 +243,5 @@ The boards price a first attempt. Only our own runs price a miss here. So the bo
 - Anthropic: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 · https://platform.claude.com/docs/en/build-with-claude/effort · https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 · https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 (read 21.12.2026)
 - Prices per million tokens (in / out): Opus 5.6 4 $ / 20 $ · Sonnet 5.6 2 $ / 10 $ · GPT-6.2 Sol 2 $ / 10 $ · GPT-6.2 Astra 8 $ / 40 $ · GPT-6.1 Terra 1 $ / 5 $
 
-Update this file first, then `lib/jev-router/cells.ts`, then the three teamwork skills and
+Update this file first, then `~/Projects/m-stack/tools/jev-router/cells.ts`, then the three teamwork skills and
 `~/.claude/CLAUDE.md`. Re-check when Slopalytics publishes speed for the 5.6 models.

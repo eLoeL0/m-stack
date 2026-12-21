@@ -1,7 +1,7 @@
 /**
  * The worker cells we are allowed to dispatch, as data.
  *
- * Source of truth: `.claude/skills/teamwork/references/deepswe-routing.md`
+ * Source of truth: `skills/teamwork/references/deepswe-routing.md`
  * (Claude cells 21.12.2026, Codex cells 10.12.2026). Update that file first, then this table — never
  * the other way round.
  *

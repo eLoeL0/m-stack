@@ -11,9 +11,11 @@
 //
 // Pixels are cropped and enlarged, never redrawn. Only the title, tags, arrow and sentences are added.
 
+import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 
-import sharp from 'sharp';
+// This file lives in m-stack, but sharp is installed in the eFaktura checkout.
+const sharp = createRequire('/Users/martinhatlas/Projects/eFaktura/package.json')('sharp');
 
 const SCALE = 2;
 const APP_CROP = [5, 8, 255, 40];

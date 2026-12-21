@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Engineer · Codex
 
-<!-- Sibling: ~/.claude/skills/engineer/SKILL.md is this file with teamwork in place of teamwork-codex. If you change this file, change that file too. Both live only in ~/.claude/skills (not a git repo), so no project pushes them. Codex sees them through symlinks in ~/.agents/skills. -->
+<!-- Sibling: ~/.claude/skills/engineer/SKILL.md is this file with teamwork in place of teamwork-codex. If you change this file, change that file too. Both live in the private m-stack repo (~/Projects/m-stack/skills), so no project pushes them. Claude Code and Codex see them through symlinks in ~/.claude/skills and ~/.agents/skills. -->
 
 ## The request
 

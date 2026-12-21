@@ -9,9 +9,9 @@
  * Run through a login shell (`zsh -lc`) — TYPESAFE_API_KEY lives in ~/.zshrc.
  * Jev is a witness, not the judge: the boss owns the final grade.
  */
-import { askJev, jevUsd } from "@/lib/financials/jev/client";
-import type { JevUsage } from "@/lib/financials/jev/client";
-import { buildQuestions, formatRoute, resolveRoute } from "@/lib/jev-router/route";
+import { askJev, jevUsd } from "./client";
+import type { JevUsage } from "./client";
+import { buildQuestions, formatRoute, resolveRoute } from "./route";
 
 const FITS_FLOOR = 0.5;
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import type { JevAnswers, JevChoiceQuestion } from "@/lib/financials/jev/client";
-import type { Tier } from "@/lib/jev-router/cells";
-import { CELLS, LADDER } from "@/lib/jev-router/cells";
-import { buildQuestions, formatRoute, pickCell, resolveRoute } from "@/lib/jev-router/route";
+import type { JevAnswers, JevChoiceQuestion } from "./client";
+import type { Tier } from "./cells";
+import { CELLS, LADDER } from "./cells";
+import { buildQuestions, formatRoute, pickCell, resolveRoute } from "./route";
 
 function answers(opts: {
   tier: Readonly<Record<string, number>>;
