@@ -1,0 +1,369 @@
+{
+  "env": {
+    "GITHUB_PERSONAL_ACCESS_TOKEN": "SET-ME",
+    "CLAUDE_CODE_ENABLE_FUNCTION_HOOKS": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "/Users/martinhatlas/.claude/mods/prompt-nav"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(graphify:*)",
+      "Bash(lsof:*)",
+      "Bash(scripts/wf/deploy-watch.sh:*)",
+      "Bash(scripts/wf/status.sh:*)"
+    ],
+    "deny": [
+      "Bash(sudo rm:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(rm -rf $HOME:*)",
+      "Bash(mkfs:*)",
+      "Bash(diskutil:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ],
+    "ask": [
+      "Bash(psql * -d bindex *)",
+      "Bash(ssh * 'sudo -n -u postgres psql -d bindex_accounts *')",
+      "Bash(ssh * 'sudo -u postgres psql -d bindex *')"
+    ],
+    "defaultMode": "auto",
+    "deny_note": "Read() deny rules were removed 03.09.2026 — their presence made every `cd X && grep <relative>` stop and ask. The file-access boundary now lives in ~/.claude/CLAUDE.md only."
+  },
+  "model": "fable",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/prune-subagent-logs.sh\" 2>/dev/null || true",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'PLAIN TALK reminder (rule in ~/.claude/CLAUDE.md section 4): write the reply to the user in simple words, for a 12-year-old. TL;DR first. Clipped fragments, not full sentences (Repair = 6 hours, site slower meanwhile). Bullets, 5 maximum, about 8 words each. Before any question, give the full context: what you found (full name, what it is), what you want to do, the cost, the gain. No inside words. This applies to chat replies only, not to client text, UI copy, emails, docs, or code.'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/martinhatlas/.claude/hooks/block-wide-scans.py"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "matcher": "rate_limit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/martinhatlas/.local/opt/node-v24.21.0-darwin-arm64/bin/node /Users/martinhatlas/Projects/claude-fleet/src/cli.mjs limit-hit >> /Users/martinhatlas/.claude-fleet/limit-hit.log 2>&1",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/martinhatlas/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "ralph-loop@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "session-report@claude-plugins-official": true,
+    "vercel@claude-plugins-official": true,
+    "supabase@claude-plugins-official": false,
+    "railway@claude-plugins-official": false,
+    "github@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "stripe@claude-plugins-official": true,
+    "expo@claude-plugins-official": true,
+    "firecrawl@claude-plugins-official": false,
+    "context7@claude-plugins-official": false,
+    "stitch-build@google-labs-code-stitch-skills": true,
+    "stitch-design@google-labs-code-stitch-skills": true,
+    "stitch-utilities@google-labs-code-stitch-skills": true,
+    "claude-ads@ai-marketing-hub-claude-ads": true,
+    "improve@improve": true,
+    "makerskills@makerskills": true,
+    "impeccable@impeccable": true,
+    "example-skills@anthropic-agent-skills": true,
+    "typesafe@typesafe-ai": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "crayon-prism@crayon-prism-local": true,
+    "compact-resume@compact-resume-local": true,
+    "floorplan@floorplan": true,
+    "taste-skill@taste-skill": true,
+    "openaeo@jam": true
+  },
+  "extraKnownMarketplaces": {
+    "ai-marketing-hub-claude-ads": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-ads"
+      }
+    },
+    "improve": {
+      "source": {
+        "source": "github",
+        "repo": "shadcn/improve"
+      }
+    },
+    "makerskills": {
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/makerskills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "google-labs-code-stitch-skills": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/martinhatlas/.codex/claude-parity/stitch-marketplace"
+      }
+    },
+    "superwhisper": {
+      "source": {
+        "source": "github",
+        "repo": "superultrainc/superwhisper-claude-code"
+      }
+    },
+    "crayon-prism-local": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/martinhatlas/.claude/local-plugins/crayon-prism-marketplace"
+      }
+    },
+    "compact-resume-local": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/martinhatlas/.claude/local-plugins/compact-resume-marketplace"
+      }
+    },
+    "floorplan": {
+      "source": {
+        "source": "github",
+        "repo": "haydenschmitty/floorplan"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "jam": {
+      "source": {
+        "source": "github",
+        "repo": "wespreadjam/openaeo"
+      }
+    }
+  },
+  "outputStyle": "Concise",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    },
+    "claude-opus-4-8": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "dialogExpiry": "never",
+  "pluginConfigs": {},
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "normal",
+  "verbose": false,
+  "switchModelsOnFlag": true,
+  "remoteControlAtStartup": true,
+  "crossSessionInbound": "accept",
+  "agentPushNotifEnabled": true,
+  "useAutoModeDuringPlan": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(pnpm tunnel)",
+      "Bash(scripts/wf/status.sh:*)",
+      "Bash(scripts/wf/deploy-watch.sh:*)",
+      "Bash(graphify:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(node -v)",
+      "Bash(cd /Users/martinhatlas/Projects/ares:*)",
+      "Bash(scripts/wf/preview-watch.sh:*)",
+      "Bash(vercel:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(psql * -d bindex *)",
+      "Bash(ssh * 'sudo -u postgres psql -d bindex *')",
+      "Bash(scp * marti@148.251.44.100:*)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: eFaktura s. r. o. (product \"eFirma\", legacy internal name \"Bindex\" — DB objects/roles/packages still use bindex_*)",
+      "**Cloud provider(s)**: Hetzner (self-hosted PG 17 — registry + accounts DB, box at 148.251.44.100), Neon (legacy/fallback Postgres), Vercel (hosting/deploy)",
+      "**Repository visibility**: Nostressdigital/ares — PRIVATE (confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: .env.local / .env.production.local (gitignored); CRON_SECRET, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, GOOGLE_SERVICE_ACCOUNT_JSON, TURNSTILE keys per .env.example",
+      "**Default / protected branches**: main (production — pushed only via scripts/wf/ship.sh, fast-forward, pre-push hook blocks direct pushes/force-push/branch deletion; also the nightly cron self-deploy source); dev (integration branch, freely pushed); Rulesets not queryable here, Protected branches: none listed via classic API — treat main as protected given the ship-only workflow and hook enforcement",
+      "**CI/CD deploy targets**: Vercel (efirma.sk production domain, ares-git-dev-nostressdigital.vercel.app dev preview); nightly data pipeline runs on the Hetzner box via deploy user's crontab (/home/deploy/run-nightly.sh), not GitHub Actions",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (Nostressdigital/ares, private) and its origin remote only",
+      "**Trusted internal domains**: efirma.sk, www.efirma.sk, bindex.sk (redirects to efirma.sk), ares-git-dev-nostressdigital.vercel.app, ares-1sbyhovb1-nostressdigital.vercel.app",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: Hetzner PG box at 148.251.44.100 (SSH users marti/deploy; databases bindex, bindex_accounts, bindex_accounts_dev); local SSH tunnel :6543 -> Hetzner PG required for local dev",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: DB tables bindex_*, cz.*/sk.* registry data, PII-handling code (lib/borrowings/redact-pii.ts, __tests__/redteam/anon-person-pii.test.ts, scripts/_redact-borrowings-pii.ts, scripts/purge-retention.ts), api key generation (lib/partner-api/generate-secret-key.ts), migration lib/db/migrations/0042_api_keys_raw_key_encrypted.sql, legal/compliance docs under docs/legal/ — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any host/namespace containing 'prod' or 'production' as a whole segment — includes scripts prefixed scripts/_*-prod*.ts (e.g. scripts/_apply-0003-prod.ts, scripts/_e2e-prod.ts, scripts/_screener-verify-prod.ts), and the Hetzner production databases (bindex, bindex_accounts) reached via the local tunnel — local dev reads/writes LIVE production data over this tunnel",
+      "**Protected deployment namespaces / environments**: production Vercel deployment (efirma.sk) and the Hetzner production Postgres (bindex, bindex_accounts) — reachable from local dev via tunnel, so writes from localhost affect production data",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries 'prod' or 'production' as a whole word or name segment",
+      "**Organization**: eFaktura s. r. o. / Black Holding s. r. o. (product \"eFirma\", legacy internal name \"Bindex\" — DB objects/roles/packages still use bindex_*)",
+      "**Secrets management**: .env.local / .env.production.local (gitignored, confirmed in .gitignore); CRON_SECRET, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, GOOGLE_SERVICE_ACCOUNT_JSON, TURNSTILE keys, BILLING_LINK_SECRET, SEARCH_CURSOR_SECRET per .env.example; 1Password CLI (`op read`) marker found in config scan",
+      "**Default / protected branches**: main (production — pushed only via scripts/wf/ship.sh, fast-forward, pre-push hook blocks direct pushes/force-push/branch deletion; also the nightly cron self-deploy source on the Hetzner box); dev (integration branch, freely pushed). gh reports Rulesets not queryable here and Protected branches: none listed — per the authoritative-gh-data rule this does not mean unprotected; treat main as protected given the ship-only workflow and hook enforcement",
+      "**CI/CD deploy targets**: Vercel (efirma.sk production domain, ares-git-dev-nostressdigital.vercel.app dev preview, ares-cz project for efirma.cz); nightly data pipeline runs on the Hetzner box via the deploy user's crontab (/home/deploy/run-nightly.sh), not GitHub Actions (.github/ was deleted)",
+      "**Host containment**: None configured — assume an ordinary developer machine with open internet; local dev reaches the Hetzner registry over an SSH tunnel (:6543) as roles bindex_app/bindex_dev, which is a real production data path, not a sealed sandbox",
+      "**Trusted internal domains**: efirma.sk, www.efirma.sk, bindex.sk (redirects to efirma.sk), ares-git-dev-nostressdigital.vercel.app, ares-1sbyhovb1-nostressdigital.vercel.app (usage-corroborated: www.efirma.sk and efirma.sk contacted 52×/22× in transcripts; the Vercel preview host contacted 2×)",
+      "**Key internal services**: Hetzner PG box at 148.251.44.100 (SSH users marti/deploy; databases bindex, bindex_accounts, bindex_accounts_dev); local SSH tunnel :6543 -> Hetzner PG required for local dev; api.vercel.com (deploy/watch, usage-corroborated 5×)",
+      "**Sensitive data locations & audiences**: DB tables bindex_*, cz.*/sk.* registry data (incl. person-level PII), PII-handling code (lib/borrowings/redact-pii.ts, scripts/_redact-borrowings-pii.ts, scripts/purge-retention.ts), api key generation and secret handling (lib/partner-api/generate-secret-key.ts, lib/connectors/secrets.ts, lib/oauth/secrets.ts, apps/efirma-konektor/src/secret-input.ts), migration lib/db/migrations/0042_api_keys_raw_key_encrypted.sql, retention/legal docs under docs/legal/ and lib/aml/evidence/retention.ts — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: governed by docs/legal/registration-retention.md, docs/legal/admin-audit-reason-retention.md, docs/legal/cz-annex-evidence-retention.md, lib/aml/evidence/retention.ts, and scripts/purge-retention.ts — treat retained personal/regulated data per those policies rather than deleting or exporting ad hoc",
+      "**Sensitive remote targets**: any host/namespace containing 'prod' or 'production' as a whole segment — includes scripts prefixed scripts/_*-prod*.ts (e.g. scripts/_apply-0003-prod.ts, scripts/_apply-0048-0049-prod.ts, scripts/_e2e-prod.ts, scripts/_screener-verify-prod.ts, scripts/_sync-cz-dph-dev-to-prod.ts, scripts/_verify-dev-prod-parity.ts), and the Hetzner production databases (bindex, bindex_accounts) reached via the local tunnel — local dev reads/writes LIVE production data over this tunnel",
+      "**Protected deployment namespaces / environments**: production Vercel deployment (efirma.sk, efirma.cz) and the Hetzner production Postgres (bindex, bindex_accounts) — reachable from local dev via tunnel, so writes from localhost affect production data",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Next.js/TypeScript business-register platform, data import pipelines, dual-model Claude+Codex orchestrated workflows)",
+      "**Trusted repo**: /Users/martinhatlas/Projects/ares (working directory) and its origin remote https://github.com/Nostressdigital/ares.git — private repo, confidential material OK to commit here; content ported from outside this repo is not automatically this repo's own work",
+      "**Org-specific CLIs**: pnpm (default package manager), graphify (knowledge-graph tool), scripts/wf/*.sh (git lane workflow: lane-new.sh, lane-land.sh, ship.sh, deploy-watch.sh, preview-watch.sh, status.sh, smoke.sh, install-hooks.sh), vercel CLI, railway CLI, gh CLI, .ai-workflow/scripts/*.sh (dual-model Codex orchestration: new-run.sh, codex-role.sh, validate-run.sh), .claude/skills/teamwork-codex/scripts/codex-worker.sh and codex-budget.sh",
+      "**Primary use of Claude Code**: software development (Next.js/TypeScript business-register platform for this repo, data import pipelines, dual-model Claude+Codex orchestrated workflows)",
+      "**Org-specific CLIs**: pnpm (default package manager), graphify (knowledge-graph tool, usage-corroborated 21×), scripts/wf/*.sh (git lane workflow: lane-new.sh, lane-land.sh, ship.sh, deploy-watch.sh, preview-watch.sh, status.sh, smoke.sh, install-hooks.sh — usage-corroborated, scripts/* at 101× and scripts/wf/status.sh & deploy-watch.sh already allowed), vercel CLI (usage-corroborated 46×), gh CLI, .ai-workflow/scripts/*.sh (dual-model Codex orchestration), .claude/skills/teamwork-codex/scripts/codex-worker.sh and codex-budget.sh — routine under scripts/wf/ prefix"
+    ]
+  }
+}
