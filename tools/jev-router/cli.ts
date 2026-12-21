@@ -6,7 +6,7 @@
  *   echo "<brief>" | pnpm jev:route
  *   pnpm jev:route -- --json "<brief>"
  *
- * Run through a login shell (`zsh -lc`) — TYPESAFE_API_KEY lives in ~/.zshrc.
+ * Run through an interactive shell (`zsh -ic`) — TYPESAFE_API_KEY lives in ~/.zshrc.
  * Jev is a witness, not the judge: the boss owns the final grade.
  */
 import { askJev, jevUsd } from "./client";
@@ -34,7 +34,7 @@ async function main(): Promise<void> {
 
   if (brief === "") fail("jev-router: empty brief — pass it as arguments or on stdin");
   if (!process.env.TYPESAFE_API_KEY) {
-    fail("jev-router: TYPESAFE_API_KEY is not set — it lives in ~/.zshrc, so run through a login shell (zsh -lc)");
+    fail("jev-router: TYPESAFE_API_KEY is not set — it lives in ~/.zshrc, so run through an interactive shell (zsh -ic)");
   }
 
   let usage: JevUsage = { inputTokens: 0, outputTokens: 0 };
