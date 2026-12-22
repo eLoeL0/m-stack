@@ -70,6 +70,10 @@ A softly feathered pulse travelled the actual connector paths. The head nodded m
 
 The user heard a cowbell over “Naozaj?”. The culprit was a slowed `glass-select` sample at 2.065 s. Removing that event alone changed the unencoded mix from 2.065 to about 2.736 s. The pitch bend, punctuation taps, final high note, wooden reveal sound and phone alert all survived. The video stream was copied and verified identical. The user accepted this cut. Leave the pitch bend exposed in any continuation.
 
+### After V7.1 · The idea sheet
+
+The user liked a logo montage by another brand and asked for frames for eFirma. Two sets failed and the third was approved as the level for all later work. It is not part of the V7.1 cut. See [the bar and the method](ideas.md). The eight material looks in V7.1 stay approved for that film only.
+
 ## Timing and implementation reference
 
 The approved export is 1920 × 1080, 713 frames at 30 fps, 23.7667 s, stereo 48 kHz. One picture frame spans 1,600 stereo sample frames. The 136 BPM grid gives about 13.235 picture frames per beat. Musical events are sample-timed. Round only when choosing a picture probe.

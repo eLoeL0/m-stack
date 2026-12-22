@@ -63,6 +63,7 @@ Open the numbered `pairs-*.png` sheets. Match the left frame to its predecessor 
 
 ## Review in passes
 
+- **Idea.** Put one frame of each shot on one sheet at thumbnail size, beside [the bar](idea-bar.jpg). For each shot say the idea line and repeat the belong, remove and swap tests. Replace a shot that has no idea line. Give a new medium or colour to two neighbours that look related.
 - **Story.** Hide decorative layers. Summarize the cause and result of each scene. Move or remove anything without a job. Compare the version with no narration for visual proof. For a product, point to the input, response and benefit independently.
 - **Movement and eye.** Run the [cut checklist](cut-checklist.md). Use actual paired frames, direction and phase. Check a sequence of consecutive joins at speed. Record the first point the eye has to hunt.
 - **Sound and time.** Review speech alone, effects alone, score alone, all together, then muted. Restore natural breaths, match peaks to action, distinguish intentional drops from accidental gates. If only a finished mix exists, mark the solo checks unavailable. A missing stem cannot be reconstructed by muting the whole file.
@@ -76,7 +77,7 @@ Draft / source window / output PTS and frame / location in scene
 A last target + vector / B first target + vector / intended handoff
 Question before / new fact or feeling after / removal consequence
 Voice word + time / source and onset / peak / nearest beat / tail / gaps
-Story | Eye | Motion | Sound | Beat | Pause | Color    [keep, repair, exempt, unknown]
+Idea | Story | Eye | Motion | Sound | Beat | Pause | Color    [keep, repair, exempt, unknown]
 Evidence file and row / uncertainty / severity / owner if known
 Smallest edit and expected visible or audible result
 Comparison render / adjacent joins checked / verdict / remaining dependency

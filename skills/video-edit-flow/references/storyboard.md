@@ -4,6 +4,8 @@ A mockup answers “Is this the story and does the turn land?” Give the viewer
 
 ## Design the reveal first
 
+Run the [idea pass](ideas.md#the-idea-pass) on steps 2 to 5 below. Draw only what is on the idea board.
+
 1. **Recover the constraints.** Capture the last agreed medium, format, duration ceiling, audience, tone, claims, required assets, audio limits, locked scenes and requested stage. Honour the chosen scope. An inspiration clip gives clues about rhythm or craft. Do not copy its subject, environment, palette, timing or props by default.
 2. **Choose a specific doubt.** Write what the viewer first believes, what can change their mind and what they can do afterwards. Try a question, a misleading first impression or a striking consequence. Earn the answer with something the product can actually do. Avoid an interchangeable boast followed by a list of screens.
 3. **Plant a visual clue.** Work backwards from the last shot. Revisit the first object or framing with a different meaning. A second reading, joke or contrast works when the last image makes it obvious. Check wordplay in the target language and find a different device when it fails in translation.
@@ -37,7 +39,7 @@ For a different story, copy `animatic.py` and `checks.py` together to the projec
 For substantial parallel work, load the available teamwork skill using the host's supported mechanism. If unavailable, use native subagents where allowed. Respect a solo request. Keep small, local fixes with the lead. Do not start a team merely to operate a tool.
 
 - **Lead** sets one story, chosen medium, output clock, cue map, reference frame, copy, asset rules, transition handoffs and a list of protected moments. The same 2D or no-voice constraint goes into every brief. Give separate output paths and a precise acceptance test. Keep shared timeline edits with one owner.
-- **While sketching**, suitable parallel work includes checking the factual product path, sourcing a few usable music or sound options with recording rights and accent times, or testing the hardest transition as a cheap excerpt. Do not commission several finished films to decide on one sound.
+- **While sketching**, suitable parallel work includes two separate idea passes on the same brief, where the lead bans every idea that both bring. It also includes checking the factual product path, sourcing a few usable music or sound options with recording rights and accent times, or testing the hardest transition as a cheap excerpt. Do not commission several finished films to decide on one sound.
 - **After approval**, split only genuinely independent sections. Exchange entry and exit poses, scale, baseline, motion direction, velocity, timing handles, type and audio tails. Match a common sample before fanning out. Compare the joined output in motion. A good isolated shot can still fail at the seam.
 - **Review** independently where useful. Ask what the viewer understood, where the eye was lost, what drifted from the brief and which single change would repair it. The lead checks the evidence and owns final acceptance.
 
@@ -45,7 +47,7 @@ For substantial parallel work, load the available teamwork skill using the host'
 
 Watch at normal speed and muted. For the sketch check opening readability, cause and effect, real duration, musical entrance and exit, whether the change in pace is felt, legibility of the key fact and the ending. Correct distracting mistakes. Reserve finishing notes for production. If unable to hear or render, say exactly what was verified. Supply a timed board and editable material when blocked, and identify any missing playback check.
 
-Show the playable sketch first, with a short statement of the premise, a few timecoded turning points if helpful and one clear next decision. Name temporary sound, unresolved factual claims or rights. A still strip can help scanning. For a song choice, match playback levels and hold picture constant where the musical grids allow. For an end sound, show short labeled alternatives with the same lead-in, picture and tail. Explain any unavoidable timing difference.
+Show the playable sketch first, with the chosen ideas from the idea board in plain words, a short statement of the premise, a few timecoded turning points if helpful and one clear next decision. Name temporary sound, unresolved factual claims or rights. A still strip can help scanning. For a song choice, match playback levels and hold picture constant where the musical grids allow. For an end sound, show short labeled alternatives with the same lead-in, picture and tail. Explain any unavoidable timing difference.
 
 **Stay in the requested stage.** A compliment, song pick or minor timing note protects that element. It does not by itself approve production. Re-render a revised sketch when the premise, pacing, proof or ending changes. If a direction is already approved, use that approval without asking again. If the user expressly requests a continuous build, run the sketch check internally and proceed.
 
@@ -53,6 +55,7 @@ Show the playable sketch first, with a short statement of the premise, a few tim
 
 | Feedback signal | Response |
 |---|---|
+| “Plain”, “similar”, “less inspired than the reference” | The ideas are the problem and not the finish. [Run the pass again](ideas.md#when-the-user-says-plain-similar-or-not-inspired) and show a complete new set. |
 | The premise feels generic but a particular beat works | Keep that beat, find the more interesting mistaken assumption, and let the feature overturn it. Reuse the rhythm selectively. |
 | A phrase describes the energy of an entrance | Translate the musical intention first. A metaphor like “drop the needle” can mean start the song sharply. A literal prop needs a reason to exist. |
 | A visual device is loved in one passage | Protect that passage. Limit the motif elsewhere, especially if the user names exactly where it belongs. |

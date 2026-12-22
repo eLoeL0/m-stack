@@ -36,6 +36,19 @@ For a designed product transition, finish “The viewer just acted on ___, so it
 2. Open a masked scene at the actual pressed point. If the origin is on the right, let its leading edge sweep left. Move the centre toward the destination as the radius grows. A mask can uncover a different background without a glowing ring. Keep the next subject clear of the headline, cursor and wordmark throughout.
 3. Hide decoration, sound and blur. Scrub the frames just before, during and after the handoff. A second outline, duplicated press, loss of centre, reversal, impossible functional link or orphaned element calls for a geometry or story fix. Use a straight cut when the objects have no meaningful connection.
 
+### Plan the whole chain backwards
+
+For a short brand film, start with the shape of the logo and go back to frame one. Name the simplest shape in the mark, for example a circle, a bar or a notch. Give that shape a different job in each scene, and let each scene start from the last thing that the eye held. Write the chain in one line before you draw: *record → play button → full screen of colour → bars → ring → full stop → logo*. In this measured 14 s film no hard cut was necessary, and the end felt planned because the viewer already knew the shape.
+
+- Show the last shape quietly in the first three seconds. Its return is the payoff.
+- Give rings, ripples and bursts a visible cause, such as a press. Let them become the next scene. Remove them when they only decorate.
+- Contrast quick travel with real stillness. Hold a key word for about 1,2 s with almost no movement around it.
+- Keep each number and its graph on one value. Give the number a source or a sample label.
+
+### Let a word act out its meaning
+
+Pick the one word that can do what it says. "Press play." can be obeyed by the pointer. "On repeat." can repeat, one line for each beat. A full stop can grow until it fills the screen. Keep one entrance style for all other words, so that this word stands out. If a stranger with the sound off cannot name the action, use plain type.
+
 ### Make the turning word the largest event
 
 Use the real font and full localized string. Measure every intermediate width, including punctuation, accents, side bearings and the maximum spring overshoot. For an evolving sentence, start with the first period already present. As each dot arrives, shift the centred line left by half the added width. Reserve room as the challenge enters. Keep cap height and baseline steady. If necessary, reduce the figure and lower the opening line. Try a short, damped pop on the new word, a reaction from the character, **then** shrink and recolour the whole line as the camera withdraws.
@@ -56,6 +69,8 @@ Build the minimal graph that proves the relationship. Keep a visible trunk betwe
 Measure the existing curved path by arc length. Slide a short highlight along that path with a wider soft layer behind a narrow core. Start slightly before the path and finish beyond it, with opacity `ease(0, .32, u) * (1 - ease(.68, 1, u))` using a clamped smooth step. Avoid switching an entire duplicate branch on for one beat. For a character, put the head low near the kick, lift it between beats, add a slower alternating lean and taper before leaving. Keep the torso and branch roots still. Check the head-to-shoulder gap at maximum nod.
 
 ### Change the material while the mark stays still
+
+Use this section for the registration of the mark. For the choice of pictures use [the montage rules](ideas.md#build-a-montage-where-every-picture-needs-the-mark), because material changes alone looked random to the user.
 
 Take the incoming icon's vector mask, counter shapes, optical centre and effective screen height after all parent transforms. Reuse that exact registration across cuts. In 2D vary flat fills, woven line patterns, negative space, raster dots and screen tiles. When depth is allowed, try a lens, reflective liquid, repeated contour extrusion or a refracted glass bevel. Keep the mark readable against every material.
 
