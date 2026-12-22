@@ -49,7 +49,14 @@ A false "done" is the worst outcome. "3 of 4 done, here is the fourth" is better
 5. **Gates run and read**: `tsc --noEmit` clean (delete `tsconfig.tsbuildinfo` first: incremental runs gave false greens), tests green, build or deploy verified where required, the UI examined. Not seen = not verified.
 6. **Follow-ons**: nothing broken by the fix, no `TODO`, stub, commented-out block, hardcoded value, or skipped test.
 
-Then review: run the gates again, read the diff again, examine the UI or query result. A worker report is a claim. One "no" = no "done": the open work goes at the top with 🔴 or 🟠. Name each deliberate skip with a reason.
+**Gate budget** (Opus 5.6 already checks more by itself, so do not add a second pass):
+- While you work, run only the tests for what you changed, once.
+- At the end, run the full gates once, on the final code. The boss's run on a worker's result counts as this run.
+- If a gate is red or the code changes later, run the affected gates again. Never run a green gate again on unchanged code.
+- No benchmark and no comparison of old and new, unless the user asks or the task is about speed.
+- Check as much as necessary for a migration, production data, money, a legal risk, or a bug that is hard to reproduce.
+
+Then review: read the diff again, examine the UI or query result. A worker report is a claim. One "no" = no "done": the open work goes at the top with 🔴 or 🟠. Name each deliberate skip with a reason.
 
 **The 🏁 flag**
 - `🏁` alone on the last line only if all six answers are "yes" for every task in the conversation, not for "this step", "done except…", or "pending review". No flag = not finished. A false flag is worse.
@@ -101,11 +108,11 @@ Only the stop list stops this. Blocked or deferred work leads with 🔴 or 🟠.
 - **Simple**: write for a 12-year-old. Use short, everyday words. Explain a technical word in a few words the first time.
 - **Brief**: put the TL;DR first. Then give only what the user must know or do. Brief means no filler. It never means missing context.
 - **Full context**: the user was away and remembers nothing of the work. Each reply and each question must make sense alone. Before a question, say in this order: what you found (full name, what it is) · what you want to do · the cost (time, risk, adds data or replaces data) · the gain (what gets better, how much). Then ask in one short line. Write a short name in full the first time.
-- **Bullets**: use bullet points, not paragraphs. 5 bullets maximum, about 8 words each, one fact each.
-- **Clipped lines**: write fragments, not full sentences. The user must understand and decide in seconds. Drop "I", "the", "it is", and filler verbs. Use `=`, `:`, `—`, and numbers. For chat replies, this rule overrides the STE sentence rules. Never drop a number, a name, or "not".
-  - "The repair takes about 6 hours. The site is slower while it runs." becomes "Repair = 6 hours, site slower meanwhile"
-  - "The slow update has a different cause. I have not found it yet." becomes "Slow update: cause unknown"
-  - "I fixed that. I tested 200 companies and all 200 are correct." becomes "Fixed — 200 companies tested, all good"
+- **Bullets**: use bullet points, not paragraphs. 5 bullets maximum, one short sentence each (about 12 words), one fact each.
+- **Short full sentences**: the user must understand and decide in seconds. Cut ideas and filler, not grammar: keep "I", "the", and the verb. Never drop a number, a name, or "not".
+  - "Repair = 6 hours, site slower meanwhile" becomes "The repair takes 6 hours, and the site is slower while it runs."
+  - "Slow update: cause unknown" becomes "I do not know yet why the update is slow."
+  - "Fixed — 200 companies tested, all good" becomes "I fixed it and tested 200 companies. All are correct."
 - **Shape**: 1. A bold heading: what is done · what is left · the question. 2. One line that explains the main thing, if the user does not know it. 3. Bullets without labels. 4. A `**Your choice:**` block if there are two ways, each with its cost. 5. One advice line with the reason.
 - **No inventory**: do not list what a file, handoff, or change contains. Say that it exists and what it is for.
 - **No inside words**: do not use names from the work (lane, code path, lookup, register entry) unless the user must act on them.
@@ -120,25 +127,25 @@ Only the stop list stops this. Blocked or deferred work leads with 🔴 or 🟠.
         - The handoff covers the TESCO facts, the repair and the rollback values, the
           code paths for every create and edit path, the approved design...
 ✓ GOOD  **TESCO record fixed. Nothing left for you.**
-        - Fixed: real IČO, DIČ and IČ DPH now on the record
-        - Handed over: eFaktúra agent knows how to stop wrong IČO numbers
+        - The record now has the real IČO, DIČ and IČ DPH.
+        - The eFaktúra agent knows how to stop wrong IČO numbers.
 
 ✗ BAD   Do we import the financial data from JKM?
 ✓ GOOD  **Fixed wrong addresses. 41 000 old ones need repair. Run tonight?**
 
-        Nightly update = job that copies company data from the state register each night.
+        The nightly update copies company data from the state register each night.
 
-        - Cause: Slovak addresses saved in Czech format, so street and town mixed
-        - Fixed — 200 companies tested, all good
-        - Left: 41 000 companies with old wrong address (3 %)
-        - Repair = 6 hours, site slower meanwhile
-        - Slow update: cause unknown
+        - It saved Slovak addresses in the Czech format, so street and town got mixed.
+        - I fixed it and tested 200 companies. All are correct.
+        - 41 000 companies (3 %) still have the old wrong address.
+        - The repair takes 6 hours, and the site is slower while it runs.
+        - I do not know yet why the update is slow.
 
         **Your choice:**
-        - **Tonight:** all fixed by morning. Site slower 23:00–05:00
-        - **Over 7 nights:** no slowdown. Some wrong addresses for up to a week
+        - **Tonight:** all is fixed by morning, but the site is slower 23:00–05:00.
+        - **Over 7 nights:** the site stays fast, but some addresses stay wrong for a week.
 
-        Advice: tonight — few visitors at night.
+        My advice is tonight, because few people visit at night.
 ```
 
 **BLUF**
@@ -172,7 +179,7 @@ Only the stop list stops this. Blocked or deferred work leads with 🔴 or 🟠.
 - **Code before explanation**, then 1–2 sentences on why. **Do not parrot.** **Propose, do not ask**: only real trade-offs go to the user. **One file = one diff.** **No auto-summaries.** Write what the user must act on for a smart ten-year-old.
 
 **Language: ASD-STE100 Simplified Technical English (Issue 9, 2025)**
-Write all prose in STE (replies, briefs, commits, PR text, docs, code comments), not to code, quotes, or command output. Exception: chat replies to the user use the clipped lines of PLAIN TALK. Slovak text uses the sentence rules only. STE controls the sentences inside the house style. Accuracy wins over STE. Full map: `~/.claude/references/ste100.md`.
+Write all prose in STE (replies, briefs, commits, PR text, docs, code comments), not to code, quotes, or command output. Slovak text uses the sentence rules only. STE controls the sentences inside the house style. Accuracy wins over STE. Full map: `~/.claude/references/ste100.md`.
 
 STE replaces the old CAVEMAN dial and keeps its substance: short sentences, plain words, exact technical words, reasoning joined with so, but, or because. Write "I", not "me". STE changes the voice only. It never changes accuracy, numbers, `file:line`, the 🟣 block, or bad news first.
 - **Words**: one word, one meaning, one name per thing. The simplest word: use (not utilize) · start (not commence, initiate) · stop (not terminate) · before (not prior to) · to (not in order to) · make sure (not ensure) · do (not perform, execute) · help (not facilitate, assist) · about (not approximately) · show (not demonstrate) · get (not obtain) · because (not due to the fact that) · must (not it is necessary to) · near (not close to).

@@ -28,7 +28,7 @@
     "defaultMode": "auto",
     "deny_note": "Read() deny rules were removed 03.09.2026 — their presence made every `cd X && grep <relative>` stop and ask. The file-access boundary now lives in ~/.claude/CLAUDE.md only."
   },
-  "model": "fable",
+  "model": "claude-opus-5-6",
   "hooks": {
     "SessionStart": [
       {
@@ -72,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'PLAIN TALK reminder (rule in ~/.claude/CLAUDE.md section 4): write the reply to the user in simple words, for a 12-year-old. TL;DR first. Clipped fragments, not full sentences (Repair = 6 hours, site slower meanwhile). Bullets, 5 maximum, about 8 words each. Before any question, give the full context: what you found (full name, what it is), what you want to do, the cost, the gain. No inside words. This applies to chat replies only, not to client text, UI copy, emails, docs, or code.'"
+            "command": "echo 'PLAIN TALK reminder (rule in ~/.claude/CLAUDE.md section 4): write the reply to the user in simple words, for a 12-year-old. TL;DR first. Short full sentences, not fragments (The repair takes 6 hours, and the site is slower while it runs). Bullets, 5 maximum, about 12 words each. Before any question, give the full context: what you found (full name, what it is), what you want to do, the cost, the gain. No inside words. This applies to chat replies only, not to client text, UI copy, emails, docs, or code.'"
           }
         ]
       }
