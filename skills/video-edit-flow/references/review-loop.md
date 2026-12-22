@@ -19,6 +19,34 @@ For a requested blind comparison, give the alternatives the same brief, approved
 
 Use [the eFirma case](efirma.md) to see how to record *why* something was kept, where it was superseded and what is merely an implementation value. For a narrow revision, verify the changed passage and protected areas without reopening an approved creative direction.
 
+## Check the renderer and the export
+
+For a quick mockup, use [the sketch check](storyboard.md#show-the-decision). For production, check the following alongside the edit review. Fail a misleading or unreadable intermediate frame even when the last frame is correct.
+
+- **Bounds.** At every required read, transform the actual glyph or object bounds to final pixels. Include rotation, zoom, overshoot, masks, the narrowest crop and the real font with localized punctuation. Compare with the visible parent and delivery safe area. Include stroke where relevant. Check the longest wide-glyph version. A character limit cannot establish fit. Inspect occlusion and contrast separately.
+- **One value.** Calculate the authoritative state once per output frame. Derive label, graph endpoint, marker and fill order from that state. If the number steps at a lower rate, quantize every factual layer together. Keep monetary units and locale exact. Compare the displayed number with an independently counted set of lit elements, including during acceleration. For a graph, compare a sample of the actual plotted points to the source scale. A smooth but inaccurate graph fails.
+- **Time.** Compare named planned contacts with observed first changed frames or independently measured audio attacks. Use tolerances justified by the frame interval, audio analysis window and the event's role. Include intentional lead or lag in the target. Check beginning, middle, last event and seams after retiming. Never assign the nearest arbitrary mix peak to every cut.
+- **Repeatability.** Seek forward and back to the same timestamp and compare the resulting frame. Verify the soundtrack, duration, assets and cue sheet used by the preview are the intended versions in the master. Inspect both directions of every audio gap. Keep frame stepping independent of live preview performance.
+
+### Automated measurements for generated films
+
+The [Python checks](../scripts/checks.py) require no extra libraries. Pass measurements from the renderer, an editor export or decoded probes. They cannot infer semantic correctness, occlusion or cue identity from an arbitrary MP4. Use the same invariants directly in a non-Python renderer. The [example animatic](../scripts/animatic.py) checks text, the visible tally and the actual frame on which each ID is drawn. Follow with the decoded output pass below.
+
+```python
+from checks import check_bounds, check_count, check_sync
+
+# Example inputs from one measured output frame, in left/top/right/bottom order.
+check_bounds(frame=174, label="Headline", bounds_px=(54, 60, 558, 125),
+             safe_rect_px=(32, 18, 608, 342))
+check_count(frame=174, label="Orders", displayed_count=269, actual_count=269)
+check_sync(intended_s={"reveal": 4.375}, measured_s={"reveal": 4.4},
+           tolerance_s=1/30)
+```
+
+With a script beside the helper, import it directly. Otherwise add the skill's `scripts` directory to the process's Python search path. Supply real measurements from two sources. Do not compare the event table to itself. For instance, in a tested ticket animation one frame displayed 301 while 317 seats were lit. Both reached 500. The field moved continuously while the counter sampled at 18 Hz. Checking only the end would have missed the discrepancy.
+
+Bounds include the edges. Cue sets must be nonempty and agree by name. Invalid measurements raise `ValueError` and failed comparisons raise `AssertionError` with the affected frame or cue. To run the helper tests use `python -B -m unittest discover -s "$SKILL/scripts" -p test_checks.py`.
+
 ## Prepare a baseline
 
 Save the timeline and a versioned render. Keep frame rate, aspect, crop, captions, sound routing and end time representative even for a proxy. Preserve the previous approved draft. Capture an edit-decision list from source code or timeline with incoming frame, clip ID, source in, output duration, speed mapping and any intentional audio overlap. Include text-only changes and animated states even when the background never cuts.

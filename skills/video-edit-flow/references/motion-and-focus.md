@@ -4,6 +4,30 @@ Track a point, an outline and the direction of change. Pause before and after th
 
 The rules, removal tests and implementations are an editorial synthesis. Source locators distinguish teacher statements from the thread and measured examples. Uppercase values in filter fragments are parameters to replace with measured values. Remotion fragments assume existing components, assets and a common output clock. Use integer frame positions, exclusive out points and time in seconds for FFmpeg unless a unit is given.
 
+## Build the move in the chosen medium
+
+**Fully 2D stays flat from sketch to master.** Build from silhouettes, paths, type, graphic masks, planar translation, rotation, scale and changes in framing. Keep type and line weights optically stable. Use grouping, timing and contrast to separate subjects. Skip depth planes, perspective, fake lens defocus, camera parallax and 3D imports even in transitions. A cinematic one-shot can be a continuous path across a flat drawing.
+
+If medium is open, choose the simplest form that makes the key change legible. Graphic people often need only a readable gesture or face. Stiff or generic crowd motion can pull attention from the proof. Try a flatter treatment before investing in detailed humans or environments. When the brief permits 3D, use real geometry where a change of viewing angle reveals something useful. Test scale, silhouette, contact shadows, lighting, texture resolution, antialiasing and the hardest moving angle at delivery size. For reflective material, tie highlights to the changing surface normal and light. For bending objects, deform a subdivided surface along a constrained arc. Keep essential type crisp on a separate surface. If a requested 3D look fails that test, improve it or surface the trade-off before changing direction.
+
+### Reusable parts
+
+Build timing and geometry once, then vary subject and artwork. See the [flat example](../scripts/animatic.py) for drawing and timing primitives.
+
+| Part | Inputs | How to test |
+|---|---|---|
+| Travelling anchor | One parent coordinate system, departure and arrival poses, start and contact times | At the seam check centre, size, rotation, silhouette and velocity in output pixels. A shared point alone can still produce a jerk. |
+| Staggered reveal | Ordered elements, arrival times, preparation and settling times | Each intended accent completes a comparable unit. Let many marks form one wave. Keep the read area clear. |
+| Button to evidence | Pressed point, immediate acknowledgement, mask bounds and next subject | Grow the new image from the action's position, even off centre. Remove the pointer when the product has responded. |
+| Trace and resolve | Source and destination points, path length, onset, arrival, soft fade at both ends | Two paths can converge in one result. Progress along path distance. Avoid a sudden detached light at the start. |
+| Reprise | Same geometry or timing plus one changed fact | Register the anchor exactly on the return. Check that the viewer can say how its meaning changed. |
+
+Use an absolute-time pose function. To join a moving A to a moving B, take each endpoint's velocity in output pixels per second. For each axis use cubic Bézier controls `A`, `A + vA * duration / 3`, `B - vB * duration / 3`, `B` with linear normalized time. Check the entire path for overshoot. Easing time a second time can cancel the matched velocity. If both endpoints rest, a smoothstep works. For a moving camera, measure in projected screen space after camera transforms. An intentional hard cut on a clue can be stronger than a forced morph.
+
+For a jump, use a grounded anticipation, a parabolic flight `height * 4*u*(1-u)` at normalized time `u`, then contact and a smaller settling response. Anchor squash at the contact edge. Keep area roughly constant by trading height for width. Let travel determine force. Apply a short shake only when a visible collision warrants it. Give the consequence a real causal order.
+
+For fast movement in a finished render, try averaging poses sampled across a fraction of a frame. For sample `j` of `N`, use `t + ((j + 0.5) / N - 0.5) * shutter / fps`, clipped to the shot. Compare against a sharp frame. Keep the same data, glyphs and count throughout a sample batch. Separate crisp labels if they smear. Seed procedural detail once and test redrawing the same frame after seeking. Skip costly sampling during story selection.
+
 ## Make one object do two jobs
 
 For a designed product transition, finish “The viewer just acted on ___, so it becomes ___.” Prefer a shape that already sits under the eye. In the [eFirma example](efirma.md), a person's head becomes Search, the shoulders become the input, the chosen company opens Follow, the confirmed pill becomes the phone's camera island, and the alert icon supplies the first brand frame. Each change advances the same task.
@@ -20,7 +44,7 @@ Scrub every frame of the insertion at delivery crop. The question mark can clip 
 
 ### Launch many cards and resolve to one
 
-- Choose a crisp hero card and its final reading position first. Lay out supporting cards at different depths with coherent perspective, smaller distant scales and alternating mild bank. Put strong blur on the far plane. Keep essential numbers on the readable plane. Distinguish foreground objects from background by overlap and speed as well as defocus.
+- Choose a crisp hero card and its final reading position first. In flat work, stagger supporting cards across the canvas, vary their planar angles and lower peripheral contrast. When depth is allowed, try coherent perspective, smaller distant scales and alternating mild bank. Keep essential numbers on the readable plane. Check any defocus against the smallest required text.
 - Use one source point. For each delayed card set `t = max(0, seconds - launch - delay)`, `u = 1 - exp(-2.87 * t^1.32)` where ^ means power. Interpolate source to target with `u`. Add a shared sideways throw proportional to `sin(πu)` and vary the arc by destination. Reduce tilt and velocity toward rest. These are starting values from one second-based animation. Adapt travel to the score.
 - While the deck settles, let a chart trace once or a pin pulse gently. Bring the chosen tile forward, straighten it and pull focus off the perimeter. Continue through its own geometry into the explanation. If a viewer starts reading all the tiles, simplify the competing detail or move into the hero sooner.
 - Motion blur should describe travel. For fast moves, average several near-time samples inside the shutter interval. Inspect for doubled lettering. Keep discrete digit changes, logo cuts and settled proof out of the averaging window.
@@ -33,7 +57,7 @@ Measure the existing curved path by arc length. Slide a short highlight along th
 
 ### Change the material while the mark stays still
 
-Take the incoming icon's vector mask, counter shapes, optical centre and effective screen height after all parent transforms. Reuse that exact registration across cuts. Change the surrounding world, lighting or surface. Try a screen tile, lens, woven lines, reflective liquid, an extrusion made of repeated contours or a refracted glass bevel. Keep the mark readable against every material. If the brief is digital, suggest texture through shaders and geometry.
+Take the incoming icon's vector mask, counter shapes, optical centre and effective screen height after all parent transforms. Reuse that exact registration across cuts. In 2D vary flat fills, woven line patterns, negative space, raster dots and screen tiles. When depth is allowed, try a lens, reflective liquid, repeated contour extrusion or a refracted glass bevel. Keep the mark readable against every material.
 
 Overlay an outline from the first frame across the run. Inspect centre drift, size, rotation, negative space, consecutive brightness jumps and compression at small size. Check the two joins into and out of the run. Rapid changes work here because there is one recognizable target and no new text to read. Reduce the cut rate and contrast if the result flickers, or use one continuous material change. End on clean artwork before moving to the wordmark.
 

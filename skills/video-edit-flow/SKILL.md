@@ -1,22 +1,32 @@
 ---
 name: video-edit-flow
-description: Create, revise or critique videos from a brief, timeline, footage or existing cut. Use for product motion design, launch films, short ads, software demos, talking heads, beat-synced reveals, UI transitions, logo montages, sound design and timecoded cut reviews. Includes the approved eFirma editing approach and narrow sound-only revisions.
+description: Storyboard, create, revise or critique videos. Use for playable mockups, fully 2D or mixed motion design, product ads, software demos, talking heads, music-led edits, UI transitions, logo montages, sound design, timecoded reviews and narrow repairs.
 ---
 
 # Video edit flow
 
 A polished shot can still make a bad cut. Before touching an effect, finish this sentence for the outgoing and incoming shots. **The viewer is following ___, expects ___, and now discovers ___.** If the last blank repeats what they know, try removing the shot. If the middle blank is empty, try a different order. A good surprise breaks a prediction the film has actually established.
 
+## Step 1 for a new film — show the moving storyboard
+
+Make the **first creative deliverable a playable animatic**. Block the whole intended running time from hook through ending. Use simple, specific drawings, real copy, required disclosures, defining movements, music cues, pauses and payoff. Keep it cheap to change. Follow the [storyboard workflow](references/storyboard.md) before investing in finishes. A contact sheet or a written treatment alone cannot demonstrate timing.
+
+Show the sketch, identify the one open creative decision and **wait for story approval before polishing**. A song pick, a favourite shot or another round of mockup notes approves only that part. Carry forward an already approved story. Respect explicit instructions to provide text or stills only, skip the checkpoint or proceed through delivery in one pass. Critique and targeted repairs keep their requested scope.
+
+**A fully 2D choice is binding.** Use flat drawings, paths, type, masks, planar transforms and graphic cuts throughout, including tests, helpers, alternate versions and final export. No 3D assets, pre-rendered 3D, perspective stages, simulated camera depth or 3D comparison unless the user changes that choice. It overrides depth suggestions in every reference. Clarify a genuinely conflicting request before changing medium.
+
+**Teamwork.** For independent tracks use the installed `$teamwork` skill when available. Otherwise use native subagents where permitted. Follow the [division of work](references/storyboard.md#divide-independent-work). A single lead owns the story, clock, shared look, integration and final checks. If working alone, do those passes in sequence. Never start parallel final renders during story selection.
+
 ## Entry points
 
-- **New film.** Start with the brief below. Plan a complete version before polishing any scene.
+- **New film or alternate story.** Use the brief and beat sheet below to make step 1. For a musical hook or a silent lead, use [voice and musical replies](references/sound-design.md#score-the-sentence).
 - **Product ad or motion demo.** Use the [product direction](references/launch-videos.md#one-question-for-a-whole-platform) before storyboarding. For this user's short software ads, try a specific doubt, one large action, one discovery and a consequence. Let the music and motion peak when the product answers. Use the [approved eFirma example](references/efirma.md) for a visual and timing reference. Adapt the story, music and shapes to the new product. For an instructional demo, favour literal steps and clear labels.
 - **Feedback on a draft.** Start with the [revision method](references/review-loop.md#translate-feedback-into-an-edit). Name the approved version, what to keep, what to change and what would prove the edit worked. If the user asks for a pitch, answer or sound tool first, stop at that deliverable.
 - **One unwanted sound.** Locate its source, audition a subtraction and preserve the approved picture. Follow [sound-only repairs](references/sound-design.md#repair-one-sound-in-an-approved-cut). For a breath-like build into a drop see [riser design](references/sound-design.md#build-a-rise-without-an-engine-tone).
 - **Existing edit.** Preserve the source. Analyse it using [silent inspection](references/watching-without-sound.md), then start at the assembly pass. If asked only for critique, stop after a timecoded diagnosis and ranked remedies.
 - **A particular join.** Read the [cut checklist](references/cut-checklist.md) and its relevant chapter. Inspect the lead-in, the join and the consequence. Recheck adjacent joins after any timing change.
 - **A new reference.** Study it as evidence. Link each decision to its source time, counterfactual, failure signature, exception and executable remedy. Flag inaccessible evidence and continue. See the [worked example](references/worked-example.md) for how to distinguish a cut from an internal change.
-- For terminology use the [glossary](references/glossary.md). For every draft use the [review loop](references/review-loop.md).
+- For terminology use the [glossary](references/glossary.md). Use the [quick sketch check](references/storyboard.md#show-the-decision) for the mockup and the [review loop](references/review-loop.md) for production.
 
 ## Brief and script
 
@@ -24,13 +34,13 @@ Identify audience, viewing context, promised change, must-show evidence, require
 
 Write a beat sheet. Each row has an incoming question, outgoing answer, visible action, important spoken word, intended feeling and the next open question. Read the rows in order without effect names. Cut duplicated claims. Preserve uncertainty when it changes the performance. For products use [launch videos](references/launch-videos.md). For narrative compression, jokes, pauses and causality use [pacing and story](references/pacing-and-story.md).
 
-Draft the sound spine. Cut a scratch read, select musical sections by energy, place only indispensable sync sounds and mark intentional quiet. Listen when authorized and possible, otherwise use captions, frames and the mix trace. Keep VO, production sound, room tone, score, effects and returns separable. If the scratch read cannot fit, simplify the claim before speeding up a speaker.
+Draft the sound. Time a temporary read or tap the intended rhythm. Respect a no-speech brief, including voice samples in the music. Select musical sections by energy, place indispensable sync sounds and mark intentional quiet. Listen when authorized and possible, otherwise use captions, frames and the mix trace. Keep voice, production sound, room tone, score, effects and returns separable. If the read cannot fit, simplify the claim before speeding up a speaker.
 
 ## Assets and assembly
 
 Inventory source, rights, frame rate, timing origin, useful in/out handles, speech, sync landmarks, direction, focal point and what each asset proves. Keep an unmodified master. Resolve mismatched start times before comparing a waveform with a frame. Use a single delivery clock. Name time units. Retain the source-to-output mapping through trims and ramps.
 
-Block the entire film with plain cuts or simple moving shapes where the transformation itself tells the story. Include the ending and any disclosures. Use a placeholder only in a clearly labelled internal draft and record what must replace it. Keep graphics editable above a clean plate. Build proof in the order problem, user input, state change, consequence. Show the activation and the result long enough to verify. If the control is illegible, reframe or recapture before adding arrows.
+Develop the approved sketch in place. Keep its useful cuts, holds and audio landmarks. Before an expensive render, check one representative frame and the hardest short join in the chosen medium. Use [the motion components](references/motion-and-focus.md#build-the-move-in-the-chosen-medium) and [automated checks](references/review-loop.md#check-the-renderer-and-the-export). Keep graphics editable above a clean plate. Build proof in the order problem, user input, state change, consequence. Show the activation and the result long enough to verify. If the control is illegible, reframe or recapture before adding arrows.
 
 Run a deletion pass. Remove each suspect shot, sound or transition in a duplicate. Compare the preceding setup and following result at normal speed. Restore the smallest piece that recovers motive, geography, emotion or comprehension. If removing a beautiful shot improves the passage, let it go.
 
