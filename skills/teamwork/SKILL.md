@@ -73,6 +73,8 @@ version: the 5.5 rows say nothing about a 5.6 cell. Rules in `references/deepswe
 
 ## Phases
 
+Before using Figma or doing UI work, read `/Users/martinhatlas/.agents/figma-links.md` in full. Follow its access order and review every page. Use **Ardia CLI** for browser access to Figma. Include this rule in relevant worker briefs.
+
 ```
 INTAKE → BASELINE → RESEARCH → DESIGN → REVIEW → BUILD → VERIFY → AUDIT
   boss     boss      workers    boss    worker   workers  boss     boss

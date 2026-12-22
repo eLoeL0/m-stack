@@ -42,6 +42,9 @@ REPO TRAPS — you will hit these and waste a run rediscovering them:
 
 <TASK-SPECIFIC BRIEF — what to do, in what order, and what "done" looks like.>
 
+Before using Figma or doing UI work, read /Users/martinhatlas/.agents/figma-links.md in full.
+Follow its access order and review every page. Use Ardia CLI for browser access to Figma.
+
 PROVENANCE: every number you report names its source — which database, which environment,
 which file, which date. A finding without provenance will be rejected unread.
 

@@ -24,9 +24,9 @@ Always review both files together for eFaktura. Use the brand guidelines for ide
 
 1. Use **Figma MCP first**. Check whether it can list all pages and reach their contents. A successful response for the linked node alone leaves the rest of the file unverified.
 2. If MCP is unavailable, fails or gives incomplete coverage, **alert the user immediately**. Name the affected file, what failed and the fallback you will try. If the user gives no direction, continue without waiting for a reply.
-3. Use browser or desktop control of the existing signed-in **Google Chrome** session first, then **Vivaldi**. Do not depend on a browser extension. This Figma-specific order takes precedence over general browser preferences where permitted.
-   When using desktop control, open **Share** in the top-right corner of Figma. Choose **Copy link** for a standard link or **Copy dev link** for a Dev Mode link.
-4. If neither browser works, try the signed-in Figma desktop app, an already authorized Figma API connection or an available full-file export. Respect access controls. If a sign-in or permission is still needed, report the exact gap and request only the missing access.
+3. Use **Ardia CLI** for Figma browser access. This takes precedence over general browser preferences where permitted. Read `/Users/martinhatlas/.agents/skills/ardia/SKILL.md`. Run `ardia browse script --close` and open the file URL with `withTab` in the user's signed-in Ardia session. Check the Pages panel and inspect the canvas with screenshots. Leave the user's existing tabs untouched.
+   To copy a link, open **Share** in the top-right corner of Figma. Choose **Copy link** for a standard link or **Copy dev link** for a Dev Mode link.
+4. If Ardia cannot access the full file, try the signed-in Figma desktop app, an already authorized Figma API connection or an available full-file export. Respect access controls. If a sign-in or permission is still needed, report the exact gap and request only the missing access.
 
 ## Review every page of each selected file
 

@@ -744,6 +744,8 @@ How to use the brief:
 5. Send the batch with `send_to_user` and continue at once. Use `AskUserQuestion` (clickable options) only if no useful work can start without the answers.
 6. If a new question comes up later, ask it in the same form and add it to the decision list. A real doubt about what the user meant counts too. Never ask the same question twice.
 
+Before using Figma or doing UI work, read `/Users/martinhatlas/.agents/figma-links.md` in full. Follow its access order and review every page. Use **Ardia CLI** for browser access to Figma. Include this rule in relevant worker briefs.
+
 **The design.** While the answers come in, continue the brainstorming work: investigate in depth, choose the approach yourself, and write the design doc.
 
 - If the design crosses an approval boundary of section 6, ask for that approval in the same question form. Until the user approves, do all the work that you can undo for your recommended option, and stop before the action itself (rule 1).

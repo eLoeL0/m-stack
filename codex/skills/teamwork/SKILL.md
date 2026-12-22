@@ -7,6 +7,8 @@ description: Run a multi-track build, audit or research task with native Codex w
 
 Keep the session model and its reasoning effort as lead. Take the requirements, design decisions and final acceptance yourself. For a small change without independent tracks, do it directly.
 
+Before using Figma or doing UI work, read `/Users/martinhatlas/.agents/figma-links.md` in full. Follow its access order and review every page. Use **Ardia CLI** for browser access to Figma. Include this rule in relevant worker briefs.
+
 1. Read the project instructions and the approved scope. Use an isolated integration worktree when project rules call for one. Record the request, baseline and known failures in the project's ignored teamwork run directory. Map every deliverable, including tests, to one owner.
 2. Break independent work into batches within the available worker slots. Give each worker explicit file ownership, an absolute project path, read/search boundaries, shared interfaces, required checks and a concrete definition of done. Keep shared writers sequential. Keep operational credentials and customer records out of briefs.
 3. Use native Codex collaboration. Discover available models and efforts. Select explicitly with a fresh context when supported. Use a lower-cost worker for bounded work with decisive checks, raise reasoning effort for integration or concurrency, and reserve stronger reviewers for costly mistakes. Reuse recent, relevant primary evidence across a batch. Record uncertainties about exact cost or benchmark comparability. Never silently change provider.
