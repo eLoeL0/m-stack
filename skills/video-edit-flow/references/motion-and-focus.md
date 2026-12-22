@@ -40,7 +40,11 @@ For a designed product transition, finish “The viewer just acted on ___, so it
 
 For a short brand film, start with the shape of the logo and go back to frame one. Name the simplest shape in the mark, for example a circle, a bar or a notch. Give that shape a different job in each scene, and let each scene start from the last thing that the eye held. Write the chain in one line before you draw: *record → play button → full screen of colour → bars → ring → full stop → logo*. In this measured 14 s film no hard cut was necessary, and the end felt planned because the viewer already knew the shape.
 
+- Write the film on a beat grid before you draw. Give each beat one row with its time, picture and sound. The reference ran at 125 BPM for 29 beats, with the key press on beat 12, the peak on beat 20 and the logo on beat 27. Give each large change its own beat.
 - Show the last shape quietly in the first three seconds. Its return is the payoff.
+- Split one shape on short beats when the story says that one thing becomes many. In the reference 2 bars became 4, 8, 16, 32, 64 and 128 in 0,72 s, one split for each quarter beat, with one rising note for each split.
+- Change the whole background when the idea changes. The reference used three worlds: cream, green and near black.
+- For a fully 2D film keep the press, the split, the growing full stop and the repeated line, because they work in flat drawing. Draw a tilted ring as a flat circle from above.
 - Give rings, ripples and bursts a visible cause, such as a press. Let them become the next scene. Remove them when they only decorate.
 - Contrast quick travel with real stillness. Hold a key word for about 1,2 s with almost no movement around it.
 - Keep each number and its graph on one value. Give the number a source or a sample label.
