@@ -1,13 +1,13 @@
 ---
 name: engineer
-description: Principal-engineer mode. Turns the request into an engineering brief (restated goal, expert terms, a deeper version of the task), checks its understanding and asks its questions first, in plain words with clear options, then takes full technical ownership. Plans, executes the plan without waiting for a go, verifies, and keeps working while the user is away. Uses teamwork workers, and the design skills for UI work. Only runs when explicitly invoked; it does not trigger on its own.
+description: Principal-engineer mode. Turns the request into an engineering brief (restated goal, expert terms, a deeper version of the task), checks its understanding and asks its questions first, in plain words with clear options, then takes full technical ownership. Plans, executes the plan without waiting for a go, verifies, and keeps working while the user is away. Uses teamwork workers, and the design skills with a fixed polish bar for UI work. Only runs when explicitly invoked; it does not trigger on its own.
 argument-hint: "[what you want to achieve]"
 disable-model-invocation: true
 ---
 
 # Engineer
 
-<!-- Sibling: ~/.claude/skills/engineer-codex/SKILL.md is this file with teamwork-codex in place of teamwork. If you change this file, change that file too. Both live in the private m-stack repo (~/Projects/m-stack/skills), so no project pushes them. Claude Code and Codex see them through symlinks in ~/.claude/skills and ~/.agents/skills. -->
+<!-- Sibling: ~/.claude/skills/engineer-codex/SKILL.md is this file with teamwork-codex in place of teamwork. If you change this file, change that file too. The polish guide and its scripts exist once, in engineer/references and engineer/scripts, and both files use them. Both live in the private m-stack repo (~/Projects/m-stack/skills), so no project pushes them. Claude Code and Codex see them through symlinks in ~/.claude/skills and ~/.agents/skills. -->
 
 ## The request
 
@@ -40,6 +40,7 @@ and an action. If a section below is softer than a rule, the rule wins.
    - Trigger: you are about to ask "should I?" about work that you can undo.
    - Action: do the work, then show the result and say why you chose it. Ask only before you send, delete, buy or publish (section 6).
    - A question about what the user means is a different thing: it goes in the question batch of step 2, and it does not stop the work.
+   - One exception: on a new page or a redesign, the view in the product code waits for the user's yes to the look (the polish bar, below).
 2. **Prove it works.** "Proxies do not count."
    - Trigger: you are about to say "done", "fixed" or "it works".
    - Action: show proof from the real thing: the run, the value, the diff. A proxy is not proof: "it compiles", "it should work", a test of a mock, a read of the code, a worker's report.
@@ -658,7 +659,7 @@ as the solution requires.
 
 # The skill pipeline
 
-Invoke each skill in this order: in Claude Code with the Skill tool, in Codex by opening its `SKILL.md` and following it. Do not skip a skill. A small task makes each step short. It does not remove a step.
+Invoke each skill in this order: in Claude Code with the Skill tool, in Codex by opening its `SKILL.md` and following it. Do not skip a skill. A small task makes each step short. It does not remove a step. One exception: a Touch (see the polish bar) skips the design skills.
 
 The eight rules and the sections above apply in every step. If a skill tells you to do something that they forbid, they win, because they are the user's instructions.
 
@@ -672,6 +673,24 @@ How the sections apply here:
   - For an artifact page, write the HTML file on disk first and publish from that file, so that the two never differ.
   - For a Claude Doc, export each tab with the docs `export` tool and `format: "html"`, decode the result, and write it to disk.
   - Save the file in the project as `plan-storage/html/<name>.html`, or in the current folder if there is no project. Export again after each change.
+
+## The polish bar (design and UI work)
+
+If the task touches a screen, a page, a component, layout, styling, interaction or motion, the level of `/Users/martinhatlas/.claude/skills/engineer/references/polish.md` is the **required** effort. It is part of the request, also when the user does not say "polished". The first row that is true decides the polish level:
+
+| Level | The task | Required |
+|---|---|---|
+| **Full** | A new page, screen or tool, a new layout or main interaction for an existing one, or the user asks for a better design | All parts of `polish.md`: concept, prototype, the user's look, all states, motion, the attacks, the look |
+| **Part** | A new or changed component, section or state in a page whose layout stays | The concept sentence. Parts 4 and 5 for that part and all its states. The look with `--quick` (1440 × 800 and 390 px), the hard use, and the lines of part 8 that apply |
+| **Touch** | Only a text, a colour, a space or one property. No new element, no new state | The change, then one opened picture of that place at 1440 × 800 and one at 390 px, in the state where it shows, in each theme that the project has. No design skills and no polish passes |
+
+- **Smallest change and polish do not compete.** Rules 5 and 6 cut cards, effects, texts and options. They never cut a state, a size, the keyboard or the look. "Diminishing returns" (section 11) starts when a look round finds no fault that a customer would notice.
+- **The order in a conflict:** the project's rules and tokens, then `polish.md`, then the design skills. If a design skill proposes something that part 4 lists as "AI made", leave it out.
+- **The concept and the look belong to the user** (Full only). No experiment can settle them, and a wrong concept costs the whole build. So:
+  1. Send the concept in the question batch: the sentence, 4 or 5 bullets, and up to three ways, each with a small sketch. Build the prototype of the recommended way at once.
+  2. After your own look at the prototype, send its file path, two pictures and one question: is this the look?
+  3. Only the view and the motion in the product code wait for that yes. Meanwhile do the rest: the pure logic with tests, the data and the API, the design document, the attack on it, and more look rounds on the prototype. When nothing else is left, stop as section 12 says.
+  4. Absence is not a yes: "I am in meetings" changes nothing here. Only if the user said that you must not wait for them, build the recommended way in its own commit. Then the question about the look leads your final report.
 
 ## Step 1. Load the skill discipline
 
@@ -701,6 +720,7 @@ Invoke `superpowers:brainstorming`. Your first message is the engineering brief 
    - **Boundary:** what must not change.
    - **Verify:** the check that can pass or fail, and the proof that you will show.
    - **Plan:** 2 to 4 short lines: what you do, in what order.
+   - **Polish:** required if the task touches design or UI. The level (Full, Part or Touch), why in a few words, and for Full and Part the concept in one sentence.
    - **Effort:** only if the table below says that the session's effort does not fit. One line.
    - **Old rules:** only if the check below finds one. One line each.
 
@@ -709,7 +729,7 @@ Invoke `superpowers:brainstorming`. Your first message is the engineering brief 
 | The task | Fits |
 |---|---|
 | It changes something where a silent mistake is very expensive: production data, money, legal, security | `xhigh` |
-| It is small and clear, and a check catches a mistake | `low` |
+| It is small and clear, and a check catches a mistake. Never a Full or Part polish level: no test sees ugly | `low` |
 | Everything else: you design, judge workers and decide | `high` |
 
 On Opus 5.6, `medium` scores the same as `low` and costs more, and `max` costs 5 times `high` for 6% more score. So never recommend either. The efforts of the workers are not your topic here: `teamwork` picks them.
@@ -752,12 +772,12 @@ Before using Figma or doing UI work, read `/Users/martinhatlas/.agents/figma-lin
 - In all other cases, the /engineer command counts as an opt-out from routine questions. Show the design doc to the user without blocking, and continue to step 3.
 - When an answer arrives, reassess the design and the work in progress as section 9 says.
 
-If the task touches design or UI (a screen, a page, a component, layout, styling, interaction or motion), also invoke these skills in this step, after the question batch and before you choose the approach:
+If the task touches design or UI (a screen, a page, a component, layout, styling, interaction or motion), the polish level decides. For a Touch, skip the rest of this step. For Full, read parts 1 to 3 of `polish.md` and write the answers of part 2. For Part, read parts 1 and 2 and write the concept sentence. Then invoke these skills in this step, after the question batch and before you choose the approach:
 
 1. `apple-design`
 2. `emil-design-eng`
 3. `impeccable:impeccable`: use its `shape` command to plan the UX and UI before any code.
-4. `taste-skill:design-taste-frontend` (Taste Skill): use it for a public web page (a landing page, product page, marketing site or portfolio), for a redesign, and for UI that looks generic. Follow its steps to the end, including its `look.mjs` browser check. For English or German page copy, also invoke `taste-skill:taste-copywriting`. Apply these rules:
+4. `taste-skill:design-taste-frontend` (Taste Skill): use it for a public web page (a landing page, product page, marketing site or portfolio), for a redesign, and for UI that looks generic. Follow its steps to the end, including its own `look.mjs` browser check (a different script than `polish-look.mjs`). For English or German page copy, also invoke `taste-skill:taste-copywriting`. Apply these rules:
    - Invoke the plugin skill by this full name. The eFaktura repo has an older copy named `design-taste-frontend`. Do not use that copy.
    - Its style briefs and copy rules are English or German only. Give its scripts an English brief, and write Slovak copy yourself.
    - Its bundled fonts do not contain č ď ľ ň š ť ž. For Slovak text, load the latin-ext file of the font, then test every Slovak letter in the browser.
@@ -765,17 +785,18 @@ If the task touches design or UI (a screen, a page, a component, layout, styling
    - In an existing app, the project's components, tokens and fonts win over its picks.
 5. `find-animation-opportunities`: run it on the UI that exists now. If no UI exists yet, run it in step 5 only.
 
-Put the design decisions that come from these skills into the design doc, so that the plan and the workers get them.
+Put the design decisions that come from these skills into the design doc, so that the plan and the workers get them. For a Full level, the design doc holds every value: sizes, colours, texts, each state, the numbered list of movements, and what does not move. Then a fresh worker attacks it (part 3 of `polish.md`, step 7).
 
 ## Step 3. Write the plan
 
 Invoke `superpowers:writing-plans`. Apply it with these changes:
 
 - The execution method is already supplied: step 4 (`superpowers:executing-plans`, with `teamwork` workers). Do not offer the user the choice between subagent-driven and native execution.
-- Do not ask the user to review or approve the plan. Give the plan's path in one line and start step 4 at once. No "go" is necessary.
+- Do not ask the user to review or approve the plan. Give the plan's path in one line and start step 4 at once. No "go" is necessary. The one gate is the user's look of a Full polish level: only its view and motion tasks wait.
 - Exception: if the user said to wait (for example "plan only" or "show me the plan first"), stop after the plan and wait.
 - If the plan crosses an approval boundary, or changes something that the user approved, add that point to the decision list. Execute the tasks that do not depend on it.
 - Order the tasks so that the work that no open decision touches comes first.
+- For a Full or Part polish level, the order is: pure logic with tests, then the view, then the motion. The list of states and the look (part 6 of `polish.md`) are tasks of their own, with the pictures as the proof.
 - Each task that adds something states what it deletes first, or "nothing dead found" (rule 6). Each task names its proof: the run, the value or the diff that shows that it works (rule 2).
 
 ## Step 4. Execute the plan
@@ -787,14 +808,14 @@ Execute the plan with `superpowers:executing-plans`: it is the execution skill. 
 - `superpowers:executing-plans` leads the run: review the plan critically before the first task, go task by task, record each ruling, and continue without check-ins. The one change: teamwork can give independent tasks to workers instead of you.
 - Teamwork decides which tasks go to workers. If teamwork says that the task is too small for workers, execute every task yourself.
 - The four stop conditions of `superpowers:executing-plans` block only the action that triggers them. Do not do that action. Add it to the decision list, and continue the other tasks.
-- Workers do not see this conversation or the skills loaded in this session. Every brief must include the user's objective in one paragraph, the engineering brief of step 2, the approved design decisions, for UI work the design rules that apply to that worker's files, and the path of this file. Tell each worker to report a blocker in its return and to finish all the work that the blocker does not touch.
+- Workers do not see this conversation or the skills loaded in this session. Every brief must include the user's objective in one paragraph, the engineering brief of step 2, the approved design decisions, for UI work the design rules that apply to that worker's files, and the path of this file. A worker that builds UI also gets the filled block of part 9 of `polish.md`. Tell each worker to report a blocker in its return and to finish all the work that the blocker does not touch.
 - When a worker returns, review its work, record any blocker, and give that worker the next useful task. Continue the same agent (`SendMessage` or `send_input`) if its context helps.
-- One final review of the whole change: if teamwork ran a review round, that round is the final review. If no review round ran, use the final review of `superpowers:executing-plans`. Do not run both.
+- One final review of the whole change: if teamwork ran a review round, that round is the final review. If no review round ran, use the final review of `superpowers:executing-plans`. Do not run both. For a Full polish level, add the owner's eye (part 3 of `polish.md`): it sees only pictures, so it is not a second code review.
 
 ## Step 5. Finish and verify
 
-- If the task touches design or UI: run `find-animation-opportunities` on the built UI. Apply only the proposals that serve the user's objective. Then do the finish pass of `impeccable:impeccable` (`polish`) on the changed UI.
-- If the result is something to look at (a page, a chart, a 3D scene, a simulation, an animation): render it, look at the picture yourself, and improve it at least once before the user sees it.
+- For a Touch: take and open its two pictures. Skip the rest of this point. For all other design or UI work: run `find-animation-opportunities` on the built UI. Apply only the proposals that serve the user's objective. Then do the finish pass of `impeccable:impeccable` (`polish`) on the changed UI. Then do the look at your polish level on the real page, and go through part 8 of `polish.md` line by line.
+- If the result is something else to look at (a chart, a 3D scene, a simulation, an animation): render it, look at the picture yourself, and improve it at least once before the user sees it.
 - Verify and review the result as rule 2 and section 11 say. A worker's report is a claim, not proof: get the proof yourself.
 - Make sure that every artifact of this run has a current HTML export.
 - Before you stop, do the checks of section 12, including the "keep going" question.

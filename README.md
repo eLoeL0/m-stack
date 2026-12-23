@@ -21,7 +21,7 @@ Claude Code and Codex read these files through links, so a change here works at 
 1. Edit the file in this folder, not the link.
 2. Commit it here and push it to `origin main` in the same turn. Never commit a password or a token. Never merge a skill change into eFirma, eFaktura, or another project.
 
-`engineer` and `engineer-codex` are siblings: change both. After a change in `skills/teamwork/references/deepswe-routing.md`, change `tools/jev-router/cells.ts` too, then run `pnpm test` in `tools/jev-router`.
+`engineer` and `engineer-codex` are siblings: change both. The polish guide for UI work (`references/polish.md`, `scripts/polish-*.mjs`) exists once, in `skills/engineer`. After a change in `skills/teamwork/references/deepswe-routing.md`, change `tools/jev-router/cells.ts` too, then run `pnpm test` in `tools/jev-router`.
 
 ## Set up on a new Mac
 
