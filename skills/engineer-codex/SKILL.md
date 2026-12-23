@@ -688,6 +688,7 @@ The level of `/Users/martinhatlas/.claude/skills/engineer/references/polish.md` 
 | **Touch** | Only a text, a colour, a space or one property. No new element, no new state | The change, then one opened picture of that place at 1440 × 800 and one at 390 px, in the state where it shows, in each theme that the project has. No design skills and no polish passes |
 
 - **Smallest change and polish do not compete.** Rules 5 and 6 cut cards, effects, texts and options. They never cut a state, a size, the keyboard or the look. "Diminishing returns" (section 11) starts when a look round finds no fault that a customer would notice.
+- **Words that change use Torph, numbers that change use NumberFlow.** The owner chose both. Part 5 of `polish.md` says when and how.
 - **The order in a conflict:** the project's rules and tokens, then `polish.md`, then the design skills. If a design skill proposes something that part 4 lists as "AI made", leave it out.
 - **Show the concept and the look, and do not wait** (Full only). A wrong concept costs the whole build, so the user must be able to stop you early:
   1. Send the concept with the question batch: the sentence, 4 or 5 bullets, and up to three ways, each with a small sketch. Build the prototype of the recommended way at once.

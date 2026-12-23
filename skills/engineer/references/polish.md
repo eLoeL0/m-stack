@@ -126,7 +126,21 @@ The numbers come from one approved page. Take the relations, and take the tokens
 
 `out` = `cubic-bezier(.23, 1, .32, 1)`. `in-out` = `cubic-bezier(.45, 0, .2, 1)`. A soft spring only for a small object that lands, never on text or a card.
 
-**Name what does not move.** Usually: arrow-key moves, each typed letter, a selection by drag, the result while somebody types, anything outside the window.
+**Words and numbers that change: use these two libraries.** The owner chose them on 23.12.2026. Both are free (MIT), work in React, Vue, Svelte and plain JavaScript, and respect less motion.
+
+| What changes | Use | Packages |
+|---|---|---|
+| A word or a short text: a button ("Uložiť" → "Uložené"), a status, a tab title, a preview that repeats what the user types | **Torph**: the letters that stay slide to their new place, the others fade | `torph` · `torph/react` · `torph/vue` · docs: https://torph.dev |
+| An amount, a count, a percentage, a date part | **NumberFlow**: only the changed digits roll | `number-flow` · `@number-flow/react` · `@number-flow/vue` · docs: https://number-flow.barvian.me |
+
+- **While the user types,** the field itself stays a normal field: nothing moves under the cursor. Torph moves the text in the other place (the title of the invoice, the name on the card, the button).
+- NumberFlow gets the locale of the page (`sk-SK`, currency `EUR`), tabular figures, and `trend` in the direction of the change. Group an amount with its percentage, so that they move together.
+- Torph is for one line of up to about 40 letters. A longer text or a whole paragraph gets the normal text swap of the table.
+- A number rolls because its value changed. It never counts up from 0 on page load, and a decoration never rolls.
+- If the project already has its own version that works (for example `RollingNumber.vue` in eVisitor), keep it. Do not put two solutions on one page.
+- In a local HTML page, bundle them into the file (`esbuild --bundle --minify`), so that the page works without the internet.
+
+**Name what does not move.** Usually: arrow-key moves, the letters inside a field, a selection by drag, a long result while somebody types (a short one may use Torph or NumberFlow), anything outside the window.
 
 **One moment** carries the page: the one main action whose answer people remember. Choose it from the object of part 2. The rest stays calm.
 
