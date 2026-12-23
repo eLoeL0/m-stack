@@ -127,6 +127,10 @@
           {
             "type": "command",
             "command": "python3 /Users/martinhatlas/.claude/hooks/block-wide-scans.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 /Users/martinhatlas/.claude/hooks/typecheck-turns.py"
           }
         ]
       }
