@@ -11,6 +11,15 @@ Always review both files together for eFaktura. Use the brand guidelines for ide
 - [Web design and design system](https://www.figma.com/design/9HA1TrM9i8T1XLYSwgJEvq/Web-design---Design-system?node-id=3-247&m=dev&t=YoV8S45TQycHyJmd-1)
 - [Brand guidelines](https://www.figma.com/design/mihzfZSCNYJ6Y0j7RbpyZ6/Brand-Guidelines?node-id=0-1&m=dev&t=YoV8S45TQycHyJmd-1)
 
+### The e mark (the "mask") · all e-family products
+
+The owner's rules (23.12.2026). They apply to every page, picture, video and animation:
+
+- The mark is one piece. Never separate its two cards, also not in an animation.
+- The mark has one flat colour. Never make a second tone, a glass card or a transparent card.
+- The outline is exact. Take the path from `/Users/martinhatlas/Projects/ares/components/brand/mark-paths.ts`. Never redraw it.
+- Never let an image model draw the mark. Generate the picture without it, then put the real path on top.
+
 ### Apple · iOS and iPadOS
 
 - [Apple’s Figma profile](https://www.figma.com/@apple) — use this directory to find additional Apple resources when needed.
