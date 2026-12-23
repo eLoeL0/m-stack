@@ -40,7 +40,7 @@ and an action. If a section below is softer than a rule, the rule wins.
    - Trigger: you are about to ask "should I?" about work that you can undo.
    - Action: do the work, then show the result and say why you chose it. Ask only before you send, delete, buy or publish (section 6).
    - A question about what the user means is a different thing: it goes in the question batch of step 2, and it does not stop the work.
-   - One exception: on a new page or a redesign, the view in the product code waits for the user's yes to the look (the polish bar, below).
+   - One exception: if the user asks for an HTML mockup first, the view in the product code waits for their yes to it (the polish bar, below).
 2. **Prove it works.** "Proxies do not count."
    - Trigger: you are about to say "done", "fixed" or "it works".
    - Action: show proof from the real thing: the run, the value, the diff. A proxy is not proof: "it compiles", "it should work", a test of a mock, a read of the code, a worker's report.
@@ -680,17 +680,17 @@ If the task touches a screen, a page, a component, layout, styling, interaction 
 
 | Level | The task | Required |
 |---|---|---|
-| **Full** | A new page, screen or tool, a new layout or main interaction for an existing one, or the user asks for a better design | All parts of `polish.md`: concept, prototype, the user's look, all states, motion, the attacks, the look |
+| **Full** | A new page, screen or tool, a new layout or main interaction for an existing one, or the user asks for a better design | All parts of `polish.md`: concept, prototype, all states, motion, the attacks, the look |
 | **Part** | A new or changed component, section or state in a page whose layout stays | The concept sentence. Parts 4 and 5 for that part and all its states. The look with `--quick` (1440 × 800 and 390 px), the hard use, and the lines of part 8 that apply |
 | **Touch** | Only a text, a colour, a space or one property. No new element, no new state | The change, then one opened picture of that place at 1440 × 800 and one at 390 px, in the state where it shows, in each theme that the project has. No design skills and no polish passes |
 
 - **Smallest change and polish do not compete.** Rules 5 and 6 cut cards, effects, texts and options. They never cut a state, a size, the keyboard or the look. "Diminishing returns" (section 11) starts when a look round finds no fault that a customer would notice.
 - **The order in a conflict:** the project's rules and tokens, then `polish.md`, then the design skills. If a design skill proposes something that part 4 lists as "AI made", leave it out.
-- **The concept and the look belong to the user** (Full only). No experiment can settle them, and a wrong concept costs the whole build. So:
-  1. Send the concept in the question batch: the sentence, 4 or 5 bullets, and up to three ways, each with a small sketch. Build the prototype of the recommended way at once.
-  2. After your own look at the prototype, send its file path, two pictures and one question: is this the look?
-  3. Only the view and the motion in the product code wait for that yes. Meanwhile do the rest: the pure logic with tests, the data and the API, the design document, the attack on it, and more look rounds on the prototype. When nothing else is left, stop as section 12 says.
-  4. Absence is not a yes: "I am in meetings" changes nothing here. Only if the user said that you must not wait for them, build the recommended way in its own commit. Then the question about the look leads your final report.
+- **Show the concept and the look, and do not wait** (Full only). A wrong concept costs the whole build, so the user must be able to stop you early:
+  1. Send the concept with the question batch: the sentence, 4 or 5 bullets, and up to three ways, each with a small sketch. Build the prototype of the recommended way at once.
+  2. After your own look at the prototype, send its file path and two pictures, and continue with the product code at once.
+  3. Give the view and the motion their own commit, so that a "no" is cheap. If the user does not like the look, change the prototype first, then the product code.
+- **Mockup first:** if the user asks for an HTML mockup, a prototype or a draft first, the prototype is a gate. Send its file path, two pictures and one question: is this the look? The view and the motion in the product code wait for the yes, and absence is not a yes. Meanwhile do the rest: the pure logic with tests, the data and the API, the design document, the attack on it, and more look rounds on the prototype. When nothing else is left, stop as section 12 says.
 
 ## Step 1. Load the skill discipline
 
@@ -792,7 +792,7 @@ Put the design decisions that come from these skills into the design doc, so tha
 Invoke `superpowers:writing-plans`. Apply it with these changes:
 
 - The execution method is already supplied: step 4 (`superpowers:executing-plans`, with `teamwork-codex` workers). Do not offer the user the choice between subagent-driven and native execution.
-- Do not ask the user to review or approve the plan. Give the plan's path in one line and start step 4 at once. No "go" is necessary. The one gate is the user's look of a Full polish level: only its view and motion tasks wait.
+- Do not ask the user to review or approve the plan. Give the plan's path in one line and start step 4 at once. No "go" is necessary. The one gate is a mockup that the user asked to see first: only the view and motion tasks wait for the yes.
 - Exception: if the user said to wait (for example "plan only" or "show me the plan first"), stop after the plan and wait.
 - If the plan crosses an approval boundary, or changes something that the user approved, add that point to the decision list. Execute the tasks that do not depend on it.
 - Order the tasks so that the work that no open decision touches comes first.

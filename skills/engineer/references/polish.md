@@ -44,14 +44,14 @@ A wrong concept cannot be saved by finish: two of the three rounds of the source
 | 2. Concept | Part 2, with up to three ways, each with a small sketch | The user has it |
 | 3. Prototype | One HTML file: real fonts, real icons, invented but realistic data, the main actions work | It works by click and by keyboard, at 1440 × 800 and 390 px |
 | 4. Own look | Part 6, on the prototype | You found and fixed faults. If you found none, you did not look |
-| 5. The user's look | The file path of the prototype, two pictures, one question | The user said yes to the look |
+| 5. Show it | The file path of the prototype and two pictures | The user has them. If they asked for a mockup first: they said yes |
 | 6. Design document | Every value: sizes, colours, texts, states, a numbered list of movements, and what does not move | Another agent could build it without a question |
 | 7. Attack on the design | A fresh agent: "find where this is wrong" | Each finding has your yes or no, with a reason |
 | 8. Build | Pure logic first, in a file without page code, with tests. Then the view. Then the motion | A walk through all states works |
 | 9. Attack on the build | A fresh agent with hard input (part 6), and the owner's eye | Every finding is fixed or answered |
 | 10. Own look again | Part 6, on the real page | Part 8 is all true |
 
-- **While you wait for step 5,** do steps 6 and 7 and the logic of step 8. The view and the motion wait.
+- **Step 5 is a gate only if the user asked for an HTML mockup first.** Then the view and the motion of step 8 wait for the yes, and you do steps 6 and 7 and the logic meanwhile. Else continue at once.
 - **The owner's eye** is a fresh agent with one job. It gets the pictures and "The questions" of part 6, and no code. A reviewer that looks for bugs does not look for ugly.
 - **Exact values give a design.** "Make it polished" gives a default. "34 px, weight 700, tracking −0.045em, a hairline to the right" gives a design.
 - **After the first good version,** collect the notes, fix them in one round, build once. Try a layout fix as CSS in the open page first (`page.addStyleTag`), at two widths.
@@ -197,7 +197,7 @@ Write down at least five real faults in the first round of a Full run. If you ha
 Lines with (Full) apply only to the Full level.
 
 - [ ] The concept is one sentence.
-- [ ] (Full) The user said yes to a picture of it. If they told you not to wait, this question leads the final report.
+- [ ] (Full) The user got the prototype and two pictures before the view was built. If they asked for a mockup first, they said yes to it.
 - [ ] No chart, card, number or line without information.
 - [ ] Each state has a picture that I opened, in each size and theme of the run.
 - [ ] `polish-look.mjs` ends with exit code 0, and each hole, small text and hue is fixed or explained.
