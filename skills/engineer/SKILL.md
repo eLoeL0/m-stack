@@ -675,9 +675,11 @@ How the sections apply here:
   - A mockup uses the language of the product. The SK / EN switch is a rule for artifacts, so a mockup does not get one.
   - Every brief to a worker carries this rule.
 
-## The polish bar (design and UI work)
+## If we are designing: the polish bar
 
-If the task touches a screen, a page, a component, layout, styling, interaction or motion, the level of `/Users/martinhatlas/.claude/skills/engineer/references/polish.md` is the **required** effort. It is part of the request, also when the user does not say "polished". The first row that is true decides the polish level:
+**Do this section only if we are designing:** the task touches a screen, a page, a component, layout, styling, interaction or motion. If it does not, skip the whole section: no polish level, no inspiration question, no clips.
+
+The level of `/Users/martinhatlas/.claude/skills/engineer/references/polish.md` is the **required** effort. It is part of the request, also when the user does not say "polished". The first row that is true decides the polish level:
 
 | Level | The task | Required |
 |---|---|---|
@@ -691,6 +693,18 @@ If the task touches a screen, a page, a component, layout, styling, interaction 
   1. Send the concept with the question batch: the sentence, 4 or 5 bullets, and up to three ways, each with a small sketch. Build the prototype of the recommended way at once.
   2. After your own look at the prototype, send its file path and two pictures, and continue with the product code at once.
   3. Give the view and the motion their own commit, so that a "no" is cheap. If the user does not like the look, change the prototype first, then the product code.
+- **The inspiration question** (Full and Part, always, unless the user already said it). Ask it in the question batch of step 2, in the language of the user, and never wait for the answer. It counts as a real question, so send the batch also if it is the only one:
+
+  > Should I look at recordings of real apps (the Open UI library on GitHub) for ideas?
+  > It changes how surprising the design can be.
+  > 1. **Small:** I look at one or two clips, only to get small movements right. The design stays close to what you have.
+  > 2. **Wide:** I search for all kinds of cool ideas that fit this task, and I show you the best 3 to 5 with pictures. It takes longer.
+  > 3. **None:** I use only your own design.
+  > Meanwhile I start with option <your pick>, and I keep it if you do not answer.
+
+  - Your pick comes first and gets "(recommended)". Choose it from the task: Wide for a new page, a new tool or a "make it better" without a clear picture. Small for a part of a page that stays. None if the project already has the pattern.
+  - No answer means that you decide: go on with your pick, and say in the report which one it was. A late answer changes the work as section 9 says. Do not ask again.
+  - Part 5 of `polish.md` says what Small and Wide mean.
 - **Mockup first:** if the user asks for an HTML mockup, a prototype or a draft first, the prototype (a local HTML file, never an artifact) is a gate. Send its file path, two pictures and one question: is this the look? The view and the motion in the product code wait for the yes, and absence is not a yes. Meanwhile do the rest: the pure logic with tests, the data and the API, the design document, the attack on it, and more look rounds on the prototype. When nothing else is left, stop as section 12 says.
 
 ## Step 1. Load the skill discipline
