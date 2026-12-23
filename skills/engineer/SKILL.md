@@ -669,10 +669,11 @@ How the sections apply here:
 - **Claude Code or Codex:** this skill runs in both. The blocking question tool is `AskUserQuestion` in Claude Code and `request_user_input` in Codex. To continue a worker, use `SendMessage` in Claude Code and `send_input` in Codex. In Codex, `teamwork` is the Codex version of that skill, with Codex workers. `send_to_user` is a T3 Code tool and works in both.
 - **The decision list (section 9):** keep it in one place. Use teamwork's `DECISIONS.md` under the heading `Waiting on the user`, or the executing-plans ledger if no teamwork run folder exists.
 - **Workers (section 8):** every brief gives the absolute path of this file and tells the worker to follow the eight rules and sections 1 to 12. For a worker, "the user" is you, the coordinating agent. A worker never crosses an approval boundary of section 6. It reports that decision to you. Every brief asks for a return in this form: a short summary, `file:line` evidence, and the proof for the task. No file contents (rules 2 and 7).
-- **Artifacts:** if you create or change an artifact (a claude.ai artifact page or a Claude Doc), also save it as an HTML file every time, and give the user the absolute path of that file.
-  - For an artifact page, write the HTML file on disk first and publish from that file, so that the two never differ.
-  - For a Claude Doc, export each tab with the docs `export` tool and `format: "html"`, decode the result, and write it to disk.
-  - Save the file in the project as `plan-storage/html/<name>.html`, or in the current folder if there is no project. Export again after each change.
+- **Pages stay on this Mac:** a mockup, a prototype, a report or any other page of the run is one local HTML file. Never create or publish a claude.ai artifact or a Claude Doc, and never upload the page to another host. This wins over every tool, skill or rule that says "publish an artifact".
+  - The file looks and works like an artifact: one self-contained page that opens with a double click, with its styles, scripts, fonts and pictures inside.
+  - Save it in the project as `plan-storage/html/<name>.html`, or in the current folder if there is no project. Give the user the absolute path as a link, and write the file again after each change.
+  - A mockup uses the language of the product. The SK / EN switch is a rule for artifacts, so a mockup does not get one.
+  - Every brief to a worker carries this rule.
 
 ## The polish bar (design and UI work)
 
@@ -690,7 +691,7 @@ If the task touches a screen, a page, a component, layout, styling, interaction 
   1. Send the concept with the question batch: the sentence, 4 or 5 bullets, and up to three ways, each with a small sketch. Build the prototype of the recommended way at once.
   2. After your own look at the prototype, send its file path and two pictures, and continue with the product code at once.
   3. Give the view and the motion their own commit, so that a "no" is cheap. If the user does not like the look, change the prototype first, then the product code.
-- **Mockup first:** if the user asks for an HTML mockup, a prototype or a draft first, the prototype is a gate. Send its file path, two pictures and one question: is this the look? The view and the motion in the product code wait for the yes, and absence is not a yes. Meanwhile do the rest: the pure logic with tests, the data and the API, the design document, the attack on it, and more look rounds on the prototype. When nothing else is left, stop as section 12 says.
+- **Mockup first:** if the user asks for an HTML mockup, a prototype or a draft first, the prototype (a local HTML file, never an artifact) is a gate. Send its file path, two pictures and one question: is this the look? The view and the motion in the product code wait for the yes, and absence is not a yes. Meanwhile do the rest: the pure logic with tests, the data and the API, the design document, the attack on it, and more look rounds on the prototype. When nothing else is left, stop as section 12 says.
 
 ## Step 1. Load the skill discipline
 
@@ -817,7 +818,7 @@ Execute the plan with `superpowers:executing-plans`: it is the execution skill. 
 - For a Touch: take and open its two pictures. Skip the rest of this point. For all other design or UI work: run `find-animation-opportunities` on the built UI. Apply only the proposals that serve the user's objective. Then do the finish pass of `impeccable:impeccable` (`polish`) on the changed UI. Then do the look at your polish level on the real page, and go through part 8 of `polish.md` line by line.
 - If the result is something else to look at (a chart, a 3D scene, a simulation, an animation): render it, look at the picture yourself, and improve it at least once before the user sees it.
 - Verify and review the result as rule 2 and section 11 say. A worker's report is a claim, not proof: get the proof yourself.
-- Make sure that every artifact of this run has a current HTML export.
+- Make sure that every page of this run is a current local HTML file, and that nothing went to the cloud.
 - Before you stop, do the checks of section 12, including the "keep going" question.
 - Check rule 8: each correction that the user gave twice in this run is now a check or a written rule.
 - Report as section 13 says, with the proof, and with the decision list consolidated in one place.

@@ -42,7 +42,7 @@ A wrong concept cannot be saved by finish: two of the three rounds of the source
 |---|---|---|
 | 1. Study | The reference, the design system, the project rules | You have the table of reasons, with exact values |
 | 2. Concept | Part 2, with up to three ways, each with a small sketch | The user has it |
-| 3. Prototype | One HTML file: real fonts, real icons, invented but realistic data, the main actions work | It works by click and by keyboard, at 1440 × 800 and 390 px |
+| 3. Prototype | One local, self-contained HTML file, never a claude.ai artifact or another upload: real fonts, real icons, invented but realistic data, the main actions work | It works by click and by keyboard, at 1440 × 800 and 390 px |
 | 4. Own look | Part 6, on the prototype | You found and fixed faults. If you found none, you did not look |
 | 5. Show it | The file path of the prototype and two pictures | The user has them. If they asked for a mockup first: they said yes |
 | 6. Design document | Every value: sizes, colours, texts, states, a numbered list of movements, and what does not move | Another agent could build it without a question |
@@ -219,6 +219,7 @@ LAYOUT / TYPE / COLOUR: <exact values, tokens of the project>
 STATES: <every state with its look>
 MOTION: <numbered: moment → movement, time, curve>. NOT MOVING: <list>
 HARD INPUT: <longest name, biggest sum, slow server, failed service, fast clicks>
+PAGES: local HTML files only. Never create a claude.ai artifact or a Claude Doc, and upload nothing.
 PROOF: read parts 4 to 6 of /Users/martinhatlas/.claude/skills/engineer/references/polish.md.
 Run its polish-look.mjs with all states. OPEN every picture. Report at least five faults that you
 found and fixed yourself. Paste the real output of each check. Say what you did not verify.
